@@ -282,7 +282,7 @@
     function getPostBySlug(slug) {
         return posts.find(function (post) {
             return post.slug === slug;
-        }) || posts[0];
+        });
     }
 
     function cardTemplate(post) {
@@ -340,7 +340,7 @@
         render();
 
         var featured = document.getElementById("lq-featured-post");
-        if (featured) featured.innerHTML = cardTemplate(posts[0]);
+        if (featured) featured.innerHTML = posts.length ? cardTemplate(posts[0]) : '';
     }
 
     function renderSinglePost() {
@@ -348,6 +348,7 @@
         if (!node) return;
         var params = new URLSearchParams(window.location.search);
         var post = getPostBySlug(params.get("slug") || decodeURIComponent(window.location.pathname.split('/').pop().replace(/\.html$/, '')));
+        if (!post) { node.textContent = 'This story is not available.'; return; }
         var currentIndex = posts.indexOf(post);
         if (currentIndex < 0) currentIndex = 0;
         var previousPost = posts[(currentIndex - 1 + posts.length) % posts.length];
@@ -403,8 +404,26 @@
 
     if(window.LQ_PUSG) posts.unshift(window.LQ_PUSG);
     document.addEventListener("DOMContentLoaded", function () {
-        renderPostList();
-        renderSinglePost();
+        async function loadPublished() {
+            try {
+                if (window.LQ_SERVER_POSTS) posts = window.LQ_SERVER_POSTS;
+                else {
+                    var response = await fetch('https://itqkcgzvnzuilgadhyob.supabase.co/rest/v1/blog_posts?select=content&status=eq.published&order=updated_at.desc', {headers:{apikey:'sb_publishable_iLglcUZZQWoAXd8Up1tZ-Q_R7o6N7kK'}});
+                    if (!response.ok) throw new Error('Newsroom unavailable');
+                    posts = (await response.json()).map(function(row){return row.content;});
+                }
+                window.LQ_POSTS = posts;
+                renderPostList();
+                renderSinglePost();
+                document.dispatchEvent(new Event('lq:posts-ready'));
+                var latest = document.getElementById('lq-cms-latest');
+                if (latest) latest.innerHTML = posts.slice(0,6).map(cardTemplate).join('');
+            } catch (error) {
+                var target = document.getElementById('lq-post-list') || document.getElementById('lq-single-post') || document.getElementById('lq-cms-latest');
+                if (target) target.textContent = 'Stories could not be loaded. Please refresh in a moment.';
+            }
+        }
+        loadPublished();
     });
 
     window.LQ_POSTS = posts;

@@ -19,5 +19,5 @@ for(const post of context.window.sharingPosts){
  fs.writeFileSync(path.join(root,'stories',post.slug+'.html'),html);
  redirects.push({source:'/post.html',has:[{type:'query',key:'slug',value:post.slug}],destination:'/stories/'+post.slug+'.html',permanent:true});
 }
-fs.writeFileSync(path.join(root,'vercel.json'),JSON.stringify({buildCommand:'node scripts/build-sharing.cjs',outputDirectory:'.',redirects},null,2)+'\n');
+fs.writeFileSync(path.join(root,'vercel.json'),JSON.stringify({buildCommand:'node scripts/build-sharing.cjs',outputDirectory:'.',functions:{'api/article.js':{includeFiles:'post.html'}},rewrites:[{source:'/stories/:slug.html',destination:'/api/article?slug=:slug'}],headers:[{source:'/admin.html',headers:[{key:'X-Robots-Tag',value:'noindex, nofollow'},{key:'Cache-Control',value:'no-store'}]}],redirects},null,2)+'\n');
 console.log(`Built ${redirects.length} article pages with social metadata.`);
