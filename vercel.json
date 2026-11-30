@@ -34,6 +34,18 @@
         {
           "type": "query",
           "key": "slug",
+          "value": "niss-eimc-19-graduation-joseph-obule-odama"
+        }
+      ],
+      "destination": "/stories/niss-eimc-19-graduation-joseph-obule-odama.html",
+      "permanent": true
+    },
+    {
+      "source": "/post.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
           "value": "prada-uzodimma-law-school-scholarship-2026"
         }
       ],

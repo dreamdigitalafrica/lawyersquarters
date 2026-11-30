@@ -354,8 +354,11 @@
         var previousPost = posts[(currentIndex - 1 + posts.length) % posts.length];
         var nextPost = posts[(currentIndex + 1) % posts.length];
         var quote = "A useful story does more than announce an event; it gives readers context they can act on.";
-        var bodyHtml = post.body.map(function (paragraph) {
-            return '<p>' + escapeHtml(paragraph) + '</p>';
+        var bodyHtml = post.body.map(function (paragraph, index) {
+            var figures = (post.inlineImages || []).filter(function(image) { return image.afterParagraph === index + 1; }).map(function(image) {
+                return '<figure class="lq-article-figure"><img src="' + escapeHtml(image.src) + '" alt="' + escapeHtml(image.caption) + '" loading="lazy" width="1600" height="1066"><figcaption>' + escapeHtml(image.caption) + '</figcaption></figure>';
+            }).join('');
+            return '<p>' + escapeHtml(paragraph) + '</p>' + figures;
         });
         document.title = post.title + " - Lawyers' Quarters";
 
@@ -367,9 +370,9 @@
             '  <div class="lq-post-meta"><small><i class="fa fa-user"></i> ' + escapeHtml(post.author) + '</small><small><i class="fa fa-calendar"></i> ' + escapeHtml(post.date) + '</small><small><i class="fa fa-clock"></i> ' + escapeHtml(post.readTime) + '</small></div>',
             '</div>',
             '<img class="lq-post-hero-img" src="' + escapeHtml(post.image) + '" alt="' + escapeHtml(post.alt) + '">',
-            '<div class="lq-post-body">' + bodyHtml.slice(0, 1).join("") + '<blockquote class="lq-post-quote"><p>' + escapeHtml(quote) + '</p><span>Lawyers&apos; Quarters Desk</span></blockquote>' + bodyHtml.slice(1).join("") + '</div>',
+            '<div class="lq-post-body">' + (post.inlineImages ? bodyHtml.join('') : bodyHtml.slice(0, 1).join("") + '<blockquote class="lq-post-quote"><p>' + escapeHtml(quote) + '</p><span>Lawyers&apos; Quarters Desk</span></blockquote>' + bodyHtml.slice(1).join("")) + '</div>',
             '<div class="lq-post-tags">' + post.tags.map(function (tag) { return '<span>' + escapeHtml(tag) + '</span>'; }).join("") + '</div>',
-            '<div class="lq-source-box"><strong>Source reference:</strong> <a href="' + escapeHtml(post.sourceUrl) + '">' + escapeHtml(post.source) + '</a></div>',
+            '<div class="lq-source-box"><strong>Source reference:</strong> ' + (post.sourceUrl ? '<a href="' + escapeHtml(post.sourceUrl) + '">' + escapeHtml(post.source) + '</a>' : escapeHtml(post.source)) + '</div>',
             '<div class="lq-author-box">',
             '  <div class="lq-author-avatar">LQ</div>',
             '  <div><h3>About the desk</h3><p>Lawyers&apos; Quarters tracks Nigerian legal affairs, public-interest news, culture and civic accountability with source-led context.</p></div>',
@@ -403,6 +406,7 @@
     }
 
     if(window.LQ_PUSG) posts.unshift(window.LQ_PUSG);
+    if(window.LQ_NISS) posts.unshift(window.LQ_NISS);
     document.addEventListener("DOMContentLoaded", function () {
         async function loadPublished() {
             try {
