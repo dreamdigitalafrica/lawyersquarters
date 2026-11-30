@@ -1,6 +1,7 @@
 (function () {
  'use strict';
  const $=id=>document.getElementById(id), form=$('post-form');
+ let passwordSetup = /(?:^#|&)type=(invite|recovery)(?:&|$)/.test(location.hash);
  const client=supabase.createClient(LQ_CMS.url,LQ_CMS.key);
  const email='dreamdigitalafrica@gmail.com';
  let rows=[],original=null,dirty=false;
@@ -12,10 +13,10 @@
  async function load(){const {data,error}=await client.from('blog_posts').select('*').order('updated_at',{ascending:false});if(error)throw error;rows=data;render();}
  async function enter(){const {data:{user}}=await client.auth.getUser();if(!user)return;const {data,error}=await client.from('blog_admins').select('user_id').eq('user_id',user.id).maybeSingle();if(error)throw error;if(!data){await client.auth.signOut();throw Error('This account has not been approved for editor access.');}$('login').hidden=true;$('workspace').hidden=false;$('logout').hidden=false;await load();}
  function edit(row){original=row;dirty=false;form.reset();const p=row?row.content:{author:'Lawyers Quarters',date:new Date().toISOString().slice(0,10),tags:[],body:[]};for(const n of ['title','slug','category','author','date','excerpt','image','alt','source','sourceUrl'])form.elements[n].value=p[n]||'';if(p.date&&!/^\d{4}-/.test(p.date)){const date=new Date(p.date);form.elements.date.value=isNaN(date)?new Date().toISOString().slice(0,10):date.toISOString().slice(0,10);}form.elements.slug.readOnly=!!row;form.elements.tags.value=(p.tags||[]).join(', ');form.elements.body.value=(p.body||[]).join('\n\n');form.elements.status.value=row?row.status:'draft';$('editor-title').textContent=row?'Edit story':'New story';$('workspace').hidden=true;$('editor').hidden=false;$('preview-content').hidden=true;window.scrollTo(0,0);}
- function content(){const d=Object.fromEntries(new FormData(form));d.slug=d.slug.trim();d.image=safeUrl(d.image.trim());if(d.sourceUrl)d.sourceUrl=safeUrl(d.sourceUrl);d.body=d.body.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);d.tags=d.tags.split(',').map(s=>s.trim()).filter(Boolean);d.kicker=d.category;d.readTime=Math.max(1,Math.ceil(d.body.join(' ').split(/\s+/).length/220))+' min read';delete d.status;return d;}
+ function content(){const d=Object.assign({},original?original.content:{},Object.fromEntries(new FormData(form)));d.slug=d.slug.trim();d.image=safeUrl(d.image.trim());if(d.sourceUrl&&!/^(documents\/|posts\.html$)/.test(d.sourceUrl))d.sourceUrl=safeUrl(d.sourceUrl);d.body=d.body.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);d.tags=d.tags.split(',').map(s=>s.trim()).filter(Boolean);d.kicker=d.category;d.readTime=Math.max(1,Math.ceil(d.body.join(' ').split(/\s+/).length/220))+' min read';delete d.status;return d;}
  $('login-form').onsubmit=e=>{e.preventDefault();run(async()=>{const f=e.target;if(!['lawyersquarters',email].includes(f.username.value.trim().toLowerCase()))throw Error('Invalid username or password.');const {error}=await client.auth.signInWithPassword({email,password:f.password.value});f.password.value='';if(error)throw error;await enter();say('Signed in.');});};
  $('recover').onclick=()=>run(async()=>{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/admin.html'});if(error)throw error;say('Password reset requested. Check your email inbox.');});
- client.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){$('login').hidden=true;$('workspace').hidden=true;$('password-panel').hidden=false;}});
+ client.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'||(passwordSetup&&(event==='SIGNED_IN'||event==='INITIAL_SESSION'))){passwordSetup=true;$('login').hidden=true;$('workspace').hidden=true;$('password-panel').hidden=false;}});
  $('password-form').onsubmit=e=>{e.preventDefault();run(async()=>{const {error}=await client.auth.updateUser({password:e.target.password.value});if(error)throw error;e.target.reset();$('password-panel').hidden=true;await enter();say('Password saved.');});};
  $('logout').onclick=()=>run(async()=>{if(dirty&&!confirm('Discard unsaved changes and sign out?'))return;await client.auth.signOut();location.reload();});
  $('new').onclick=()=>edit(null);$('search').oninput=render;
@@ -26,5 +27,5 @@
  $('upload').onchange=()=>run(async()=>{const file=$('upload').files[0];if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5242880)throw Error('Choose a JPEG, PNG or WebP image under 5 MB.');$('save').disabled=true;try{const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[file.type],path=crypto.randomUUID()+'.'+ext;const {error}=await client.storage.from('blog-images').upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;form.elements.image.value=client.storage.from('blog-images').getPublicUrl(path).data.publicUrl;dirty=true;say('Image uploaded. Save the story to use it.');}finally{$('save').disabled=false;}});
  $('preview').onclick=()=>run(async()=>{const p=content();$('preview-content').innerHTML='<h2>'+esc(p.title)+'</h2><img src="'+esc(p.image)+'" alt="'+esc(p.alt)+'"><p>'+esc(p.excerpt)+'</p>'+p.body.map(s=>'<p>'+esc(s)+'</p>').join('');$('preview-content').hidden=false;$('preview-content').scrollIntoView({behavior:'smooth'});});
  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
- run(enter);
+ if(passwordSetup){$('login').hidden=true;$('password-panel').hidden=false;}else run(enter);
 })();

@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const hero = require('../lib/article-hero.cjs');
 const escape = value => String(value || '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 module.exports = async function(req,res) {
  res.setHeader('Cache-Control','no-store');
@@ -17,6 +18,6 @@ module.exports = async function(req,res) {
   if(img.protocol!=='https:')throw Error('Unsupported image');
   const metadata=`<base href="/"><link rel="canonical" href="${url}"><meta property="og:type" content="article"><meta property="og:title" content="${escape(post.title)}"><meta property="og:description" content="${escape(post.excerpt)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${escape(img.href)}"><meta property="og:image:alt" content="${escape(post.alt)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(post.title)}"><meta name="twitter:image" content="${escape(img.href)}"><script>window.LQ_SERVER_POSTS=${JSON.stringify(posts).replace(/</g,'\\u003c')};</script>`;
   const html=fs.readFileSync(path.join(process.cwd(),'post.html'),'utf8').replace('<head>','<head>'+metadata).replace(/<title>.*?<\/title>/,()=>'<title>'+escape(post.title)+' | Lawyers Quarters</title>').replace(/<meta name="description"[^>]*>/,()=>'<meta name="description" content="'+escape(post.excerpt)+'">');
-  res.setHeader('Content-Type','text/html; charset=utf-8');return res.status(200).send(html);
+  res.setHeader('Content-Type','text/html; charset=utf-8');return res.status(200).send(html.replace(/<section id="lq-article-cover"[\s\S]*?<\/section>/,()=>hero(post)));
  }catch(error){console.error('Article load failed',error.message);return res.status(503).send('Stories are temporarily unavailable. Please try again.');}
 };

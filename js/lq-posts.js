@@ -361,15 +361,15 @@
             return '<p>' + escapeHtml(paragraph) + '</p>' + figures;
         });
         document.title = post.title + " - Lawyers' Quarters";
+        var cover = document.getElementById('lq-article-cover');
+        if (cover) cover.innerHTML = '<div class="container lq-cover-layout"><div class="lq-cover-photo"><img src="'+escapeHtml(post.image)+'" alt="'+escapeHtml(post.alt)+'" fetchpriority="high"></div><div class="lq-cover-copy"><span>'+escapeHtml(post.kicker)+'</span><h1>'+escapeHtml(post.title)+'</h1><p>'+escapeHtml(post.excerpt)+'</p></div></div>';
 
         node.innerHTML = [
             '<div class="lq-post-reader-header">',
-            '  <span>' + escapeHtml(post.kicker) + '</span>',
-            '  <h1>' + escapeHtml(post.title) + '</h1>',
-            '  <p>' + escapeHtml(post.excerpt) + '</p>',
+            cover ? '' : '  <h1>' + escapeHtml(post.title) + '</h1>',
             '  <div class="lq-post-meta"><small><i class="fa fa-user"></i> ' + escapeHtml(post.author) + '</small><small><i class="fa fa-calendar"></i> ' + escapeHtml(post.date) + '</small><small><i class="fa fa-clock"></i> ' + escapeHtml(post.readTime) + '</small></div>',
             '</div>',
-            '<img class="lq-post-hero-img" src="' + escapeHtml(post.image) + '" alt="' + escapeHtml(post.alt) + '">',
+            cover ? '' : '<img class="lq-post-hero-img" src="' + escapeHtml(post.image) + '" alt="' + escapeHtml(post.alt) + '">',
             '<div class="lq-post-body">' + (post.inlineImages ? bodyHtml.join('') : bodyHtml.slice(0, 1).join("") + '<blockquote class="lq-post-quote"><p>' + escapeHtml(quote) + '</p><span>Lawyers&apos; Quarters Desk</span></blockquote>' + bodyHtml.slice(1).join("")) + '</div>',
             '<div class="lq-post-tags">' + post.tags.map(function (tag) { return '<span>' + escapeHtml(tag) + '</span>'; }).join("") + '</div>',
             '<div class="lq-source-box"><strong>Source reference:</strong> ' + (post.sourceUrl ? '<a href="' + escapeHtml(post.sourceUrl) + '">' + escapeHtml(post.source) + '</a>' : escapeHtml(post.source)) + '</div>',
