@@ -1,0 +1,41 @@
+/* Final responsive layout layer: do not inherit horizontal list-card rules in grids. */
+body.lq-template :is(.lq-cms-grid,.lq-post-list){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+body.lq-template .lq-post-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.lq-template :is(.lq-cms-grid,.lq-post-list,#lq-featured-post) .lq-post-card{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;width:100%;min-width:0;height:100%;overflow:hidden;border:1px solid #e5dce0;border-radius:10px;background:#fff;box-shadow:0 4px 18px #10233108}
+body.lq-template :is(.lq-cms-grid,.lq-post-list,#lq-featured-post) .lq-post-card-image{display:block;width:100%!important;aspect-ratio:16/10;height:auto!important;min-height:0!important;max-height:none;flex:none;overflow:hidden;margin:0;background:#f3f2f3}
+body.lq-template :is(.lq-cms-grid,.lq-post-list,#lq-featured-post) .lq-post-card-image img{display:block;width:100%!important;height:100%!important;aspect-ratio:16/10;object-fit:cover;object-position:center;min-height:0;max-height:none;transform:none}
+body.lq-template :is(.lq-cms-grid,.lq-post-list,#lq-featured-post) .lq-post-card-body{display:flex;flex-direction:column;flex:1;min-width:0;width:100%;padding:22px!important}
+body.lq-template :is(.lq-cms-grid,.lq-post-list,#lq-featured-post) .lq-post-card h3{font-size:clamp(19px,1.5vw,23px)!important;line-height:1.4!important;font-weight:600;min-height:0!important;margin:10px 0 14px;overflow-wrap:break-word}
+body.lq-template :is(.lq-cms-grid,.lq-post-list,#lq-featured-post) .lq-post-card p{font-size:15px;line-height:1.65;margin-bottom:20px}
+body.lq-template .lq-post-card-body>span{font-size:11px;line-height:1.5;letter-spacing:.1em}
+body.lq-template .lq-post-card-body .lq-post-meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 16px;padding-top:8px}
+body.lq-template .lq-post-meta small{font-size:12px;line-height:1.6}
+/* Compact news lists: equal thumbnail frames, never full-height strips. */
+body.lq-template .trend-item.d-flex{display:grid!important;grid-template-columns:112px minmax(0,1fr);gap:18px;align-items:center!important;padding:18px!important;min-height:148px;height:auto}
+body.lq-template .trend-item.d-flex>.trend-image{width:112px!important;height:112px!important;min-width:0;margin:0!important;overflow:hidden;border-radius:6px;align-self:center}
+body.lq-template .trend-item.d-flex>.trend-image img{width:100%!important;height:100%!important;object-fit:cover;object-position:center;display:block;transform:none}
+body.lq-template .trend-item.d-flex>.trend-content-main{width:auto!important;min-width:0;margin:0!important;padding:0!important}
+body.lq-template .trend-item.d-flex h4{font-size:clamp(17px,1.4vw,21px);line-height:1.4;font-weight:600;margin:0 0 10px!important}
+body.lq-template .trend-item.d-flex .entry-meta{font-size:12px;line-height:1.5}
+body.lq-template .trend-item.d-flex .entry-meta small{font-size:12px}
+/* Sharing stays inside the reading column and wraps into intentional rows. */
+body.lq-template .lq-post-reader{min-width:0;overflow:visible;padding:clamp(20px,3vw,36px)}
+body.lq-template .lq-share-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%;margin:18px 0 28px;padding:16px;background:#faf7f8;border:1px solid #e5dce0;border-radius:8px}
+body.lq-template .lq-share-links>span:first-child{flex:0 0 100%;font-size:12px;font-weight:600;line-height:1.5;margin:0 0 4px}
+body.lq-template .lq-share-links :is(a,button){flex:0 1 auto;min-width:0;min-height:42px;padding:9px 12px!important;font-size:13px!important;line-height:1.4!important;white-space:normal;text-align:center}
+body.lq-template #lq-share-status{flex-basis:100%;font-size:12px;overflow-wrap:anywhere}
+/* Consistent image proportions throughout the gallery and magazine modules. */
+body.lq-template .lq-gallery-card{min-width:0;overflow:hidden;height:100%}
+body.lq-template .lq-gallery-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center}
+body.lq-template .lq-magazine-cover img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain}
+body.lq-template .sidebar-image{flex-shrink:0;min-width:64px;overflow:hidden;border-radius:5px}
+body.lq-template .sidebar-image img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+body.lq-template :is(.lq-post-body,.lq-cover-copy,.lq-magazine-copy,.trend-content-main){overflow-wrap:break-word;min-width:0}
+body.lq-template .lq-post-body{font-size:17px;line-height:1.8}
+body.lq-template .lq-post-body p{font-size:17px;line-height:1.8}
+body.lq-template .lq-article-figure img{height:auto!important;max-width:100%;object-fit:contain}
+@media(min-width:1600px){body.lq-template .container{max-width:1320px}}
+@media(max-width:1199px){body.lq-template .lq-cms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){body.lq-template .lq-post-list{grid-template-columns:1fr}body.lq-template .lq-post-reader{padding:20px}body.lq-template .lq-post-body p{font-size:16px}body.lq-template .trend-item.d-flex{grid-template-columns:96px minmax(0,1fr);gap:16px;min-height:128px;padding:16px!important}body.lq-template .trend-item.d-flex>.trend-image{width:96px!important;height:96px!important}}
+@media(max-width:575px){body.lq-template .lq-cms-grid{grid-template-columns:1fr;gap:20px}body.lq-template .lq-post-card-body{padding:20px!important}body.lq-template .lq-share-links{padding:12px;gap:8px}body.lq-template .lq-share-links :is(a,button){flex:1 1 calc(33.333% - 8px);font-size:12px!important;padding:9px 6px!important}body.lq-template .trend-item.d-flex h4{font-size:17px}body.lq-template .lq-post-nav{display:grid;grid-template-columns:1fr;gap:16px}body.lq-template .lq-post-nav .text-right{text-align:left!important}}
+@media(max-width:359px){body.lq-template .trend-item.d-flex{grid-template-columns:76px minmax(0,1fr);gap:12px}body.lq-template .trend-item.d-flex>.trend-image{width:76px!important;height:86px!important}body.lq-template .lq-share-links :is(a,button){flex-basis:calc(50% - 8px)}}
