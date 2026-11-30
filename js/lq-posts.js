@@ -276,12 +276,12 @@
     }
 
     function postUrl(post) {
-        return "/stories/" + encodeURIComponent(post.slug) + ".html";
+        return window.LQ_LINKS.path(post);
     }
 
     function getPostBySlug(slug) {
         return posts.find(function (post) {
-            return post.slug === slug;
+            return post.slug === slug || window.LQ_LINKS.slug(post) === slug;
         });
     }
 
@@ -358,17 +358,28 @@
             var figures = (post.inlineImages || []).filter(function(image) { return image.afterParagraph === index + 1; }).map(function(image) {
                 return '<figure class="lq-article-figure"><img src="' + escapeHtml(image.src) + '" alt="' + escapeHtml(image.caption) + '" loading="lazy" width="1600" height="1066"><figcaption>' + escapeHtml(image.caption) + '</figcaption></figure>';
             }).join('');
-            return '<p>' + escapeHtml(paragraph) + '</p>' + figures;
+            var text = '', cursor = 0;
+            String(paragraph).replace(/https?:\/\/[^\s<>"']+/g, function(match, offset) {
+                var url = match.replace(/[.,;:!?)]*$/, '');
+                text += escapeHtml(paragraph.slice(cursor, offset)) + '<a href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(url)+'</a>' + escapeHtml(match.slice(url.length));
+                cursor = offset + match.length;
+                return match;
+            });
+            text += escapeHtml(paragraph.slice(cursor));
+            return '<p>' + text + '</p>' + figures;
         });
         document.title = post.title + " - Lawyers' Quarters";
+        var shareUrl = 'https://lawyersquarters.com' + postUrl(post);
+        var encodedUrl = encodeURIComponent(shareUrl), encodedTitle = encodeURIComponent(post.title);
         var cover = document.getElementById('lq-article-cover');
-        if (cover) cover.innerHTML = '<div class="container lq-cover-layout"><div class="lq-cover-photo"><img src="'+escapeHtml(post.image)+'" alt="'+escapeHtml(post.alt)+'" fetchpriority="high"></div><div class="lq-cover-copy"><span>'+escapeHtml(post.kicker)+'</span><h1>'+escapeHtml(post.title)+'</h1><p>'+escapeHtml(post.excerpt)+'</p></div></div>';
+        if (cover) cover.innerHTML = '<div class="container lq-cover-layout"><div class="lq-cover-photo"><img src="'+escapeHtml(post.image)+'" alt="'+escapeHtml(post.alt)+'" fetchpriority="high"></div><div class="lq-cover-copy"><span>'+escapeHtml(post.kicker)+'</span><h1>'+escapeHtml(post.title)+'</h1></div></div>';
 
         node.innerHTML = [
             '<div class="lq-post-reader-header">',
             cover ? '' : '  <h1>' + escapeHtml(post.title) + '</h1>',
             '  <div class="lq-post-meta"><small><i class="fa fa-user"></i> ' + escapeHtml(post.author) + '</small><small><i class="fa fa-calendar"></i> ' + escapeHtml(post.date) + '</small><small><i class="fa fa-clock"></i> ' + escapeHtml(post.readTime) + '</small></div>',
             '</div>',
+            '<nav class="lq-share-links" aria-label="Share this article"><span>Share this story</span><a href="https://wa.me/?text='+encodeURIComponent(post.title+' '+shareUrl)+'" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u='+encodedUrl+'" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/sharing/share-offsite/?url='+encodedUrl+'" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://twitter.com/intent/tweet?url='+encodedUrl+'&text='+encodedTitle+'" target="_blank" rel="noopener noreferrer">X</a><a href="mailto:?subject='+encodedTitle+'&body='+encodedUrl+'">Email</a><button type="button" id="lq-copy-link">Copy link</button><span id="lq-share-status" role="status" aria-live="polite"></span></nav>',
             cover ? '' : '<img class="lq-post-hero-img" src="' + escapeHtml(post.image) + '" alt="' + escapeHtml(post.alt) + '">',
             '<div class="lq-post-body">' + (post.inlineImages ? bodyHtml.join('') : bodyHtml.slice(0, 1).join("") + '<blockquote class="lq-post-quote"><p>' + escapeHtml(quote) + '</p><span>Lawyers&apos; Quarters Desk</span></blockquote>' + bodyHtml.slice(1).join("")) + '</div>',
             '<div class="lq-post-tags">' + post.tags.map(function (tag) { return '<span>' + escapeHtml(tag) + '</span>'; }).join("") + '</div>',
@@ -395,6 +406,12 @@
             '</div>'
         ].join("");
 
+        var copyButton = document.getElementById('lq-copy-link');
+        if (copyButton) copyButton.addEventListener('click', async function(){
+            var status = document.getElementById('lq-share-status');
+            try { await navigator.clipboard.writeText(shareUrl); status.textContent = 'Link copied.'; }
+            catch(error) { status.textContent = 'Copy this link: '+shareUrl; }
+        });
         var related = document.getElementById("lq-related-posts");
         if (related) {
             related.innerHTML = posts.filter(function (item) {

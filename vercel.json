@@ -8,7 +8,7 @@
   },
   "rewrites": [
     {
-      "source": "/stories/:slug.html",
+      "source": "/news/:slug",
       "destination": "/api/article?slug=:slug"
     }
   ],
@@ -37,7 +37,12 @@
           "value": "niss-eimc-19-graduation-joseph-obule-odama"
         }
       ],
-      "destination": "/stories/niss-eimc-19-graduation-joseph-obule-odama.html",
+      "destination": "/news/niss-eimc-19",
+      "permanent": true
+    },
+    {
+      "source": "/stories/niss-eimc-19-graduation-joseph-obule-odama.html",
+      "destination": "/news/niss-eimc-19",
       "permanent": true
     },
     {
@@ -49,7 +54,12 @@
           "value": "prada-uzodimma-law-school-scholarship-2026"
         }
       ],
-      "destination": "/stories/prada-uzodimma-law-school-scholarship-2026.html",
+      "destination": "/news/pusg-2026",
+      "permanent": true
+    },
+    {
+      "source": "/stories/prada-uzodimma-law-school-scholarship-2026.html",
+      "destination": "/news/pusg-2026",
       "permanent": true
     },
     {
@@ -61,7 +71,12 @@
           "value": "from-the-editors-desk"
         }
       ],
-      "destination": "/stories/from-the-editors-desk.html",
+      "destination": "/news/editors-desk",
+      "permanent": true
+    },
+    {
+      "source": "/stories/from-the-editors-desk.html",
+      "destination": "/news/editors-desk",
       "permanent": true
     },
     {
@@ -73,7 +88,12 @@
           "value": "prada-uzodimma-30-and-rising"
         }
       ],
-      "destination": "/stories/prada-uzodimma-30-and-rising.html",
+      "destination": "/news/prada-uzodimma",
+      "permanent": true
+    },
+    {
+      "source": "/stories/prada-uzodimma-30-and-rising.html",
+      "destination": "/news/prada-uzodimma",
       "permanent": true
     },
     {
@@ -85,7 +105,12 @@
           "value": "proactive-bar-afam-osigwe"
         }
       ],
-      "destination": "/stories/proactive-bar-afam-osigwe.html",
+      "destination": "/news/afam-osigwe",
+      "permanent": true
+    },
+    {
+      "source": "/stories/proactive-bar-afam-osigwe.html",
+      "destination": "/news/afam-osigwe",
       "permanent": true
     },
     {
@@ -97,7 +122,12 @@
           "value": "nba-sbl-business-law-conference"
         }
       ],
-      "destination": "/stories/nba-sbl-business-law-conference.html",
+      "destination": "/news/nba-sbl",
+      "permanent": true
+    },
+    {
+      "source": "/stories/nba-sbl-business-law-conference.html",
+      "destination": "/news/nba-sbl",
       "permanent": true
     },
     {
@@ -109,7 +139,12 @@
           "value": "nba-agc-2025-enugu-destinations"
         }
       ],
-      "destination": "/stories/nba-agc-2025-enugu-destinations.html",
+      "destination": "/news/agc-enugu-2025",
+      "permanent": true
+    },
+    {
+      "source": "/stories/nba-agc-2025-enugu-destinations.html",
+      "destination": "/news/agc-enugu-2025",
       "permanent": true
     },
     {
@@ -121,7 +156,12 @@
           "value": "nba-agc-2026-port-harcourt"
         }
       ],
-      "destination": "/stories/nba-agc-2026-port-harcourt.html",
+      "destination": "/news/agc-2026",
+      "permanent": true
+    },
+    {
+      "source": "/stories/nba-agc-2026-port-harcourt.html",
+      "destination": "/news/agc-2026",
       "permanent": true
     },
     {
@@ -133,7 +173,12 @@
           "value": "beyond-limits-legal-practice"
         }
       ],
-      "destination": "/stories/beyond-limits-legal-practice.html",
+      "destination": "/news/beyond-limits",
+      "permanent": true
+    },
+    {
+      "source": "/stories/beyond-limits-legal-practice.html",
+      "destination": "/news/beyond-limits",
       "permanent": true
     },
     {
@@ -145,7 +190,12 @@
           "value": "legal-tech-exhibition-marketplace"
         }
       ],
-      "destination": "/stories/legal-tech-exhibition-marketplace.html",
+      "destination": "/news/legal-tech",
+      "permanent": true
+    },
+    {
+      "source": "/stories/legal-tech-exhibition-marketplace.html",
+      "destination": "/news/legal-tech",
       "permanent": true
     },
     {
@@ -157,7 +207,12 @@
           "value": "culture-community-moments"
         }
       ],
-      "destination": "/stories/culture-community-moments.html",
+      "destination": "/news/culture",
+      "permanent": true
+    },
+    {
+      "source": "/stories/culture-community-moments.html",
+      "destination": "/news/culture",
       "permanent": true
     },
     {
@@ -169,7 +224,12 @@
           "value": "welfare-watch-access-support"
         }
       ],
-      "destination": "/stories/welfare-watch-access-support.html",
+      "destination": "/news/welfare",
+      "permanent": true
+    },
+    {
+      "source": "/stories/welfare-watch-access-support.html",
+      "destination": "/news/welfare",
       "permanent": true
     },
     {
@@ -181,7 +241,12 @@
           "value": "politics-public-accountability"
         }
       ],
-      "destination": "/stories/politics-public-accountability.html",
+      "destination": "/news/accountability",
+      "permanent": true
+    },
+    {
+      "source": "/stories/politics-public-accountability.html",
+      "destination": "/news/accountability",
       "permanent": true
     },
     {
@@ -193,7 +258,12 @@
           "value": "yoruba-culture-language-watch"
         }
       ],
-      "destination": "/stories/yoruba-culture-language-watch.html",
+      "destination": "/news/yoruba-culture",
+      "permanent": true
+    },
+    {
+      "source": "/stories/yoruba-culture-language-watch.html",
+      "destination": "/news/yoruba-culture",
       "permanent": true
     },
     {
@@ -205,7 +275,17 @@
           "value": "security-abia-raids"
         }
       ],
-      "destination": "/stories/security-abia-raids.html",
+      "destination": "/news/abia-security",
+      "permanent": true
+    },
+    {
+      "source": "/stories/security-abia-raids.html",
+      "destination": "/news/abia-security",
+      "permanent": true
+    },
+    {
+      "source": "/stories/:slug.html",
+      "destination": "/news/:slug",
       "permanent": true
     }
   ]
