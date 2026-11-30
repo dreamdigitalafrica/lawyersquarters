@@ -391,18 +391,6 @@
             '<div class="lq-post-nav">',
             '  <a href="' + postUrl(previousPost) + '"><small>Previous Post</small><strong>' + escapeHtml(previousPost.title) + '</strong></a>',
             '  <a href="' + postUrl(nextPost) + '" class="text-right"><small>Next Post</small><strong>' + escapeHtml(nextPost.title) + '</strong></a>',
-            '</div>',
-            '<div class="lq-comment-panel">',
-            '  <h3>Reader Notes</h3>',
-            '  <div class="lq-comment-box"><strong>Newsroom note</strong><p>We are tracking source updates and will refresh this story when there is a verified development.</p></div>',
-            '  <div class="lq-comment-box"><strong>Reader prompt</strong><p>Have a source document, correction or additional context? Send it to the desk for review.</p></div>',
-            '  <form class="lq-comment-form">',
-            '    <h4>Leave a comment</h4>',
-            '    <input type="text" placeholder="Name" required>',
-            '    <input type="email" placeholder="Email" required>',
-            '    <textarea placeholder="Comment" required></textarea>',
-            '    <button type="submit" class="nir-btn">Submit Comment</button>',
-            '  </form>',
             '</div>'
         ].join("");
 

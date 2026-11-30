@@ -161,35 +161,12 @@
     }
 
     function setupForms() {
-        document.querySelectorAll("#newsletter-form, .newsletter-mini-form").forEach(function (form) {
-            form.addEventListener("submit", function (event) {
-                event.preventDefault();
-                var input = form.querySelector("input[type='email']");
-                if (input && input.value.trim()) {
-                    toast("You are subscribed to the Lawyers' Quarters briefing.");
-                    input.value = "";
-                }
-            });
-        });
-
-        document.querySelectorAll(".lq-comment-form").forEach(function (form) {
-            form.addEventListener("submit", function (event) {
-                event.preventDefault();
-                toast("Comment received for editorial review.");
-                form.reset();
-            });
-        });
-
         document.querySelectorAll(".js-push").forEach(function (button) {
-            button.addEventListener("click", function () {
-                toast("Push alerts are enabled for this browser preview.");
-                button.textContent = "Alerts enabled";
-            });
+            button.remove();
         });
-
         document.querySelectorAll(".js-sign-in").forEach(function (button) {
             button.addEventListener("click", function () {
-                toast("Reader account preview saved on this device.");
+                window.location.assign("/admin.html");
             });
         });
     }
