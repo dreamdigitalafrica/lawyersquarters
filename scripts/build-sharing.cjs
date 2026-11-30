@@ -5,6 +5,7 @@ const root = path.resolve(__dirname, '..');
 const context = { window: {}, document: { addEventListener() {} } };
 vm.createContext(context);
 vm.runInContext(fs.readFileSync(path.join(root, 'js/pusg-story.js'), 'utf8'), context);
+vm.runInContext(fs.readFileSync(path.join(root, 'js/niss-story.js'), 'utf8'), context);
 const source = fs.readFileSync(path.join(root, 'js/lq-posts.js'), 'utf8').replace('    document.addEventListener("DOMContentLoaded", function () {', '    window.sharingPosts = posts;\n    document.addEventListener("DOMContentLoaded", function () {');
 vm.runInContext(source, context);
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
