@@ -1,0 +1,22 @@
+(function(){
+ 'use strict';
+ const form=document.getElementById('post-form'),body=form.elements.body;
+ const panel=document.createElement('fieldset');panel.className='placement-panel';
+ panel.innerHTML='<legend>Photos inside the article</legend><p>Paragraphs are separated by a blank line. Choose the paragraph each photo should follow, add a caption, and preview the story before saving.</p><div id="inline-photo-list"></div><button type="button" class="secondary" id="add-inline-photo">Add article photo</button>';
+ form.querySelector('.actions').before(panel);
+ const list=panel.querySelector('#inline-photo-list');let pending=0,upload;
+ const paragraphs=()=>body.value.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
+ function changed(){form.dispatchEvent(new Event('input',{bubbles:true}));}
+ function safe(value){if(/^images\/[a-zA-Z0-9_./ -]+$/.test(value))return value;const u=new URL(value);if(u.protocol!=='https:')throw Error('Article photos must use an HTTPS URL.');return u.href;}
+ function updateOptions(row){const select=row.querySelector('select'),selected=Number(select.value||row.dataset.position||1);select.replaceChildren();paragraphs().forEach((p,i)=>{const option=document.createElement('option');option.value=i+1;option.textContent='After paragraph '+(i+1)+' — '+p.slice(0,90)+(p.length>90?'…':'');select.append(option);});if(selected>select.options.length){const option=document.createElement('option');option.value=selected;option.textContent='Paragraph '+selected+' no longer exists — choose another';select.append(option);}select.value=String(selected);}
+ function add(photo={}){const row=document.createElement('div');row.className='inline-photo-row';row.dataset.position=photo.afterParagraph||1;
+ row.innerHTML='<label>Place photo<select class="inline-position" required></select></label><label>Image URL<input class="inline-src" type="text" required placeholder="Upload a photo or paste an HTTPS URL"></label><label>Upload photo<input class="inline-upload" type="file" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG or WebP; maximum 5 MB. Uploaded photos are public.</small></label><label>Caption<input class="inline-caption" type="text" required maxlength="500"></label><img class="inline-image-preview" alt="Article photo preview" hidden><button type="button" class="secondary inline-remove">Remove photo</button><p class="inline-message" role="status"></p>';
+ const src=row.querySelector('.inline-src'),caption=row.querySelector('.inline-caption'),preview=row.querySelector('img'),message=row.querySelector('.inline-message');src.value=photo.src||'';caption.value=photo.caption||'';
+ function show(){try{preview.src=safe(src.value.trim());preview.hidden=false;}catch(e){preview.removeAttribute('src');preview.hidden=true;}}
+ src.addEventListener('input',show);row.querySelector('.inline-remove').onclick=()=>{if(row.querySelector('.inline-upload').disabled)return;row.remove();changed();};
+ row.querySelector('.inline-upload').onchange=async e=>{const file=e.target.files[0];if(!file)return;pending++;e.target.disabled=true;row.querySelector('.inline-remove').disabled=true;message.textContent='Uploading…';try{if(!upload)throw Error('Please sign in before uploading.');src.value=await upload(file);show();changed();message.textContent='Photo uploaded. Save the story to apply it.';}catch(error){message.textContent=error.message;}finally{pending--;e.target.disabled=false;row.querySelector('.inline-remove').disabled=false;}};
+ list.append(row);updateOptions(row);show();return row;}
+ panel.querySelector('#add-inline-photo').onclick=()=>{const row=add();changed();row.querySelector('select').focus();};
+ body.addEventListener('input',()=>list.querySelectorAll('.inline-photo-row').forEach(updateOptions));
+ window.LQ_INLINE_EDITOR={configure(fn){upload=fn;},load(post){list.replaceChildren();(post.inlineImages||[]).forEach(add);},read(){if(pending)throw Error('Wait for article photos to finish uploading before saving.');const count=paragraphs().length;return Array.from(list.children).map(row=>{const afterParagraph=Number(row.querySelector('select').value),src=safe(row.querySelector('.inline-src').value.trim()),caption=row.querySelector('.inline-caption').value.trim();if(!Number.isInteger(afterParagraph)||afterParagraph<1||afterParagraph>count)throw Error('Choose an existing paragraph for each article photo.');if(!caption)throw Error('Please add a caption to each article photo.');return{afterParagraph,src,caption};});}};
+})();

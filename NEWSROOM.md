@@ -16,6 +16,10 @@ Story slugs are fixed after creation to keep links stable. Existing inline artic
 
 ## Backend and access
 
+## Photos within an article
+
+Use Photos inside the article → Add article photo. Upload a JPEG, PNG or WebP (up to 5 MB), enter a caption, and select the paragraph it should follow. The paragraph dropdown includes a text preview. Blank lines separate paragraphs. Several photos may follow the same paragraph in editor order. Removing a photo removes its article placement, not the uploaded storage object. The article cover and homepage section photos are independent. Preview shows the inline photos and captions in their reading positions. If paragraph edits remove a selected position, select a valid position before saving. Existing inline photos load into these controls and are preserved unless changed or removed.
+
 Supabase project: `itqkcgzvnzuilgadhyob`, Lawyers Quarters, Kontract organization.
 
 - `blog_posts`: slug, status, content JSON, updated_at. Public readers see published records only.
