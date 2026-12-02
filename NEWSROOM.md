@@ -4,7 +4,13 @@ The editor is at `/admin.html`. Username `Lawyersquarters` maps to the approved 
 
 ## Publishing
 
-Create a story or edit an existing one, upload a JPEG/PNG/WebP cover (maximum 5 MB), preview, and save as Draft or Published. Drafts are private. Publishing updates the post listing and homepage newsroom section immediately. Existing curated homepage sections remain manually maintained.
+Create a story or edit an existing one, upload a JPEG/PNG/WebP cover (maximum 5 MB), preview, and save as Draft or Published. Drafts are private. Publishing updates the post listing and homepage newsroom section immediately.
+
+## Website placement
+
+In the editor, use Website placement to select the main slider, side highlights, Trending News, What Matters Now, Culture, Welfare, Politics, Technology, Yoruba, or magazine story highlights. A post can be assigned to several sections. Upload an optional photo for each section; blank fields use the article cover. These settings do not change article-body photos or the downloadable magazine PDF.
+
+Lower Display order numbers appear first; ties sort by slug. Topic tiles display the first assigned published story. Side highlights show two stories, What Matters Now four, and magazine highlights three. Trending News fills existing tiles. The main slider includes all assigned published stories. Unassigned sections retain their existing editorial content. Topic-specific assignments override general Trending News assignments. Only published records are loaded on the homepage; draft placements never appear publicly. Removing all assignments restores curated content on the next page load.
 
 Story slugs are fixed after creation to keep links stable. Existing inline article images and captions are retained when saving. Images in the public `blog-images` bucket are public even when their associated post is a draft: do not upload confidential material.
 
