@@ -6,8 +6,8 @@ window.LQ_NISS = {
   "date": "30 November 2026",
   "author": "Lawyers Quarters",
   "readTime": "6 min read",
-  "image": "images/lawyers-quarters/niss/cover.png",
-  "alt": "Entrance to the National Institute for Security Studies",
+  "image": "images/lawyers-quarters/niss-eimc-19-event/01-cover.png",
+  "alt": "NISS leadership and General Martin Luther Agwai",
   "excerpt": "The National Institute for Security Studies (NISS), Bwari, Abuja, is set to graduate participants of its prestigious Executive Intelligence Management Course (EIMC) 19 on Saturday, 5 December 2026, following ten months of intensive academic engagement, strategic intelligence training, leadership development and international security cooperation.",
   "source": "Lawyers Quarters",
   "sourceUrl": "",
@@ -38,14 +38,51 @@ window.LQ_NISS = {
   ],
   "inlineImages": [
     {
-      "afterParagraph": 3,
-      "src": "images/lawyers-quarters/niss/participants.png",
-      "caption": "Participant of EIMC 19"
+      "afterParagraph": 4,
+      "src": "images/lawyers-quarters/niss-eimc-19-event/02-lecture.png",
+      "caption": "General Martin Luther Agwai (Rtd), CFR Delivering His Lecture."
     },
     {
       "afterParagraph": 6,
-      "src": "images/lawyers-quarters/niss/commandant.png",
-      "caption": "Mr Joseph Obule Odama, fsi+, fdc, fspsp."
+      "src": "images/lawyers-quarters/niss-eimc-19-event/03-presentation.png",
+      "caption": "Commandant Making a presentation with Guest Lecturer"
+    },
+    {
+      "afterParagraph": 6,
+      "src": "images/lawyers-quarters/niss-eimc-19-event/04-leadership.png",
+      "caption": "Ms Bolatito Sure- Olufe Acting DDG Admin and Joseph Obule Odama, fsi+, fdc, fspsp,"
+    },
+    {
+      "afterParagraph": 14,
+      "src": "images/lawyers-quarters/niss-eimc-19-event/05-participants.png",
+      "caption": "General Martin Luther Agwai (Rtd), CFR and Participants"
     }
-  ]
+  ],
+  "galleryImages": [
+    {
+      "src": "images/lawyers-quarters/niss-eimc-19-event/06-gallery.png",
+      "alt": "NISS EIMC 19 event photograph 6"
+    },
+    {
+      "src": "images/lawyers-quarters/niss-eimc-19-event/07-gallery.png",
+      "alt": "NISS EIMC 19 event photograph 7"
+    },
+    {
+      "src": "images/lawyers-quarters/niss-eimc-19-event/08-gallery.png",
+      "alt": "NISS EIMC 19 event photograph 8"
+    },
+    {
+      "src": "images/lawyers-quarters/niss-eimc-19-event/09-gallery.png",
+      "alt": "NISS EIMC 19 event photograph 9"
+    }
+  ],
+  "placements": {
+    "hero": {
+      "image": ""
+    },
+    "trending": {
+      "image": ""
+    }
+  },
+  "displayOrder": 0
 };

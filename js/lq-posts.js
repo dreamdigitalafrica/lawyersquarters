@@ -358,6 +358,7 @@
             var figures = (post.inlineImages || []).filter(function(image) { return image.afterParagraph === index + 1; }).map(function(image) {
                 return '<figure class="lq-article-figure"><img src="' + escapeHtml(image.src) + '" alt="' + escapeHtml(image.caption) + '" loading="lazy" width="1600" height="1066"><figcaption>' + escapeHtml(image.caption) + '</figcaption></figure>';
             }).join('');
+            if (figures) figures = '<div class="lq-inline-photo-group">'+figures+'</div>';
             var text = '', cursor = 0;
             String(paragraph).replace(/https?:\/\/[^\s<>"']+/g, function(match, offset) {
                 var url = match.replace(/[.,;:!?)]*$/, '');
@@ -379,6 +380,7 @@
             cover ? '' : '  <h1>' + escapeHtml(post.title) + '</h1>',
             '  <div class="lq-post-meta"><small><i class="fa fa-user"></i> ' + escapeHtml(post.author) + '</small><small><i class="fa fa-calendar"></i> ' + escapeHtml(post.date) + '</small><small><i class="fa fa-clock"></i> ' + escapeHtml(post.readTime) + '</small></div>',
             '</div>',
+            (post.galleryImages||[]).length ? '<section class="lq-story-gallery" aria-label="Article photo gallery"><h2>Gallery</h2><div class="lq-story-gallery-grid">'+post.galleryImages.map(function(photo){return '<a href="'+escapeHtml(photo.src)+'" target="_blank" rel="noopener noreferrer" aria-label="Open photograph"><img src="'+escapeHtml(photo.src)+'" alt="'+escapeHtml(photo.alt||'Event photograph')+'" loading="lazy"></a>';}).join('')+'</div></section>' : '',
             '<nav class="lq-share-links" aria-label="Share this article"><span>Share this story</span><a href="https://wa.me/?text='+encodeURIComponent(post.title+' '+shareUrl)+'" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u='+encodedUrl+'" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/sharing/share-offsite/?url='+encodedUrl+'" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://twitter.com/intent/tweet?url='+encodedUrl+'&text='+encodedTitle+'" target="_blank" rel="noopener noreferrer">X</a><a href="mailto:?subject='+encodedTitle+'&body='+encodedUrl+'">Email</a><button type="button" id="lq-copy-link">Copy link</button><span id="lq-share-status" role="status" aria-live="polite"></span></nav>',
             cover ? '' : '<img class="lq-post-hero-img" src="' + escapeHtml(post.image) + '" alt="' + escapeHtml(post.alt) + '">',
             '<div class="lq-post-body">' + (post.inlineImages ? bodyHtml.join('') : bodyHtml.slice(0, 1).join("") + '<blockquote class="lq-post-quote"><p>' + escapeHtml(quote) + '</p><span>Lawyers&apos; Quarters Desk</span></blockquote>' + bodyHtml.slice(1).join("")) + '</div>',
