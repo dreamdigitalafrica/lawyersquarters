@@ -10,9 +10,9 @@ module.exports = async function(req,res) {
  const slug = req.query.slug;
  if(typeof slug!=='string'||!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug))return res.status(404).send('Story not found');
  try {
-  const response=await fetch('https://itqkcgzvnzuilgadhyob.supabase.co/rest/v1/blog_posts?select=content&status=eq.published&order=updated_at.desc',{headers:{apikey:'sb_publishable_iLglcUZZQWoAXd8Up1tZ-Q_R7o6N7kK'},signal:AbortSignal.timeout(10000)});
+  const response=await fetch('https://itqkcgzvnzuilgadhyob.supabase.co/rest/v1/blog_posts?select=content,updated_at&status=eq.published&order=updated_at.desc',{headers:{apikey:'sb_publishable_iLglcUZZQWoAXd8Up1tZ-Q_R7o6N7kK'},signal:AbortSignal.timeout(10000)});
   if(!response.ok)throw Error('Content service returned '+response.status);
-  const posts=(await response.json()).map(r=>r.content),post=posts.find(p=>p.slug===slug||links.slug(p)===slug);
+  const posts=links.publicFeed((await response.json()).map(links.fromRow)),post=posts.find(p=>p.slug===slug||links.slug(p)===slug);
   if(!post)return res.status(404).send('This story is not available.');
   const url='https://lawyersquarters.com'+links.path(post);
   if(slug!==links.slug(post)){res.setHeader('Location',url);return res.status(308).send('Redirecting to the article.');}

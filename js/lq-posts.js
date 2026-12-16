@@ -293,7 +293,7 @@
             '    <span>' + escapeHtml(post.kicker) + '</span>',
             '    <h3><a href="' + postUrl(post) + '">' + escapeHtml(post.title) + '</a></h3>',
             '    <p>' + escapeHtml(post.excerpt) + '</p>',
-            '    <div class="lq-post-meta"><small><i class="fa fa-calendar"></i> ' + escapeHtml(post.date) + '</small><small><i class="fa fa-clock"></i> ' + escapeHtml(post.readTime) + '</small></div>',
+            '    <div class="lq-post-meta"><small><i class="fa fa-calendar"></i> ' + escapeHtml(window.LQ_LINKS.timestamps(post)) + '</small><small><i class="fa fa-clock"></i> ' + escapeHtml(post.readTime) + '</small></div>',
             '  </div>',
             '</article>'
         ].join("");
@@ -378,11 +378,11 @@
         node.innerHTML = [
             '<div class="lq-post-reader-header">',
             cover ? '' : '  <h1>' + escapeHtml(post.title) + '</h1>',
-            '  <div class="lq-post-meta"><small><i class="fa fa-user"></i> ' + escapeHtml(post.author) + '</small><small><i class="fa fa-calendar"></i> ' + escapeHtml(post.date) + '</small><small><i class="fa fa-clock"></i> ' + escapeHtml(post.readTime) + '</small></div>',
+            '  <div class="lq-post-meta"><small><i class="fa fa-user"></i> ' + escapeHtml(post.author) + '</small><small><i class="fa fa-calendar"></i> ' + escapeHtml(window.LQ_LINKS.timestamps(post,true)) + '</small><small><i class="fa fa-clock"></i> ' + escapeHtml(post.readTime) + '</small></div>',
             '</div>',
             '<nav class="lq-share-links" aria-label="Share this article"><span>Share this story</span><a href="https://wa.me/?text='+encodeURIComponent(post.title+' '+shareUrl)+'" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u='+encodedUrl+'" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/sharing/share-offsite/?url='+encodedUrl+'" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://twitter.com/intent/tweet?url='+encodedUrl+'&text='+encodedTitle+'" target="_blank" rel="noopener noreferrer">X</a><a href="mailto:?subject='+encodedTitle+'&body='+encodedUrl+'">Email</a><button type="button" id="lq-copy-link">Copy link</button><span id="lq-share-status" role="status" aria-live="polite"></span></nav>',
             cover ? '' : '<img class="lq-post-hero-img" src="' + escapeHtml(post.image) + '" alt="' + escapeHtml(post.alt) + '">',
-            '<div class="lq-post-body">' + (post.inlineImages ? bodyHtml.join('') : bodyHtml.slice(0, 1).join("") + '<blockquote class="lq-post-quote"><p>' + escapeHtml(quote) + '</p><span>Lawyers&apos; Quarters Desk</span></blockquote>' + bodyHtml.slice(1).join("")) + '</div>',
+            '<div class="lq-post-body">' + bodyHtml.join('') + '</div>',
             (post.galleryImages||[]).length ? '<section class="lq-story-gallery" aria-label="Article photo gallery"><h2>Gallery</h2><div class="lq-story-gallery-grid">'+post.galleryImages.map(function(photo){return '<a href="'+escapeHtml(photo.src)+'" target="_blank" rel="noopener noreferrer" aria-label="Open photograph"><img src="'+escapeHtml(photo.src)+'" alt="'+escapeHtml(photo.alt||'Event photograph')+'" loading="lazy"></a>';}).join('')+'</div></section>' : '',
             '<div class="lq-post-tags">' + post.tags.map(function (tag) { return '<span>' + escapeHtml(tag) + '</span>'; }).join("") + '</div>',
             '<div class="lq-source-box"><strong>Source reference:</strong> ' + (post.sourceUrl ? '<a href="' + escapeHtml(post.sourceUrl) + '">' + escapeHtml(post.source) + '</a>' : escapeHtml(post.source)) + '</div>',
@@ -417,12 +417,13 @@
     document.addEventListener("DOMContentLoaded", function () {
         async function loadPublished() {
             try {
-                if (window.LQ_SERVER_POSTS) posts = window.LQ_SERVER_POSTS;
+                if (window.LQ_SERVER_POSTS?.every(p=>p.updatedAt)) posts = window.LQ_SERVER_POSTS;
                 else {
-                    var response = await fetch('https://itqkcgzvnzuilgadhyob.supabase.co/rest/v1/blog_posts?select=content&status=eq.published&order=updated_at.desc', {headers:{apikey:'sb_publishable_iLglcUZZQWoAXd8Up1tZ-Q_R7o6N7kK'}});
+                    var response = await fetch('https://itqkcgzvnzuilgadhyob.supabase.co/rest/v1/blog_posts?select=content,updated_at&status=eq.published&order=updated_at.desc', {headers:{apikey:'sb_publishable_iLglcUZZQWoAXd8Up1tZ-Q_R7o6N7kK'}});
                     if (!response.ok) throw new Error('Newsroom unavailable');
-                    posts = (await response.json()).map(function(row){return row.content;});
+                    posts = (await response.json()).map(window.LQ_LINKS.fromRow);
                 }
+                posts = window.LQ_LINKS.publicFeed(posts);
                 window.LQ_POSTS = posts;
                 renderPostList();
                 renderSinglePost();
@@ -430,7 +431,7 @@
                 var latest = document.getElementById('lq-cms-latest');
                 if (latest) latest.innerHTML = posts.slice(0,6).map(cardTemplate).join('');
             } catch (error) {
-                var target = document.getElementById('lq-post-list') || document.getElementById('lq-single-post') || document.getElementById('lq-cms-latest');
+                var target = document.getElementById('lq-post-list') || document.getElementById('lq-single-post') || document.getElementById('feed-grid') || document.getElementById('gallery-feed');
                 if (target) target.textContent = 'Stories could not be loaded. Please refresh in a moment.';
             }
         }
