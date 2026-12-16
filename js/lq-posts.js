@@ -307,8 +307,9 @@
         var search = document.getElementById("lq-post-search");
         var categoryWrap = document.getElementById("lq-post-categories");
 
-        var activeCategory = "All";
-        var categories = ["All"].concat(Array.from(new Set(posts.map(function (post) { return post.category; }))));
+        var requested = new URLSearchParams(location.search).get("category");
+        var categories = ["All"].concat(Array.from(new Set(posts.map(function (post) { return post.category; }).filter(Boolean))));
+        var activeCategory = categories.includes(requested) ? requested : "All";
 
         function renderCategories() {
             if (!categoryWrap) return;
@@ -318,6 +319,11 @@
             categoryWrap.querySelectorAll("button").forEach(function (button) {
                 button.addEventListener("click", function () {
                     activeCategory = button.dataset.category;
+                    var url = new URL(location.href);
+                    if (activeCategory === "All") url.searchParams.delete("category");
+                    else url.searchParams.set("category",activeCategory);
+                    history.replaceState(null,"",url);
+                    document.dispatchEvent(new Event("lq:category"));
                     render();
                     renderCategories();
                 });

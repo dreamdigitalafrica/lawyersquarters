@@ -29,6 +29,11 @@
   ],
   "redirects": [
     {
+      "source": "/admin",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
       "source": "/post.html",
       "has": [
         {

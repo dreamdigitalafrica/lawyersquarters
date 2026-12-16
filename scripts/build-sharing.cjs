@@ -1,3 +1,4 @@
+require('./public-layout.cjs');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
@@ -13,7 +14,7 @@ vm.runInContext(source, context);
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const template = fs.readFileSync(path.join(root,'post.html'),'utf8');
 fs.mkdirSync(path.join(root,'stories'),{recursive:true});
-const redirects=[];
+const redirects=[{source:'/admin',destination:'/admin.html',permanent:false}];
 for(const post of context.window.sharingPosts){
  const url = 'https://lawyersquarters.com'+links.path(post);
  const image = new URL(post.image,'https://lawyersquarters.com/').href;

@@ -18,7 +18,6 @@
   'security-abia-raids':'abia-security'
  };
  var links={slug:function(post){return aliases[post.slug]||post.slug.toLowerCase();},path:function(post){return (root.location?.protocol==='file:'?'post.html?slug=':'/news/')+encodeURIComponent(this.slug(post));}};
- const retired=new Set(['from-the-editors-desk','proactive-bar-afam-osigwe','nba-sbl-business-law-conference','nba-agc-2025-enugu-destinations','nba-agc-2026-port-harcourt','beyond-limits-legal-practice','legal-tech-exhibition-marketplace','culture-community-moments','welfare-watch-access-support','politics-public-accountability','yoruba-culture-language-watch','security-abia-raids']);
  const zone={timeZone:'Africa/Lagos'};
  const day=new Intl.DateTimeFormat('en-CA',{...zone,year:'numeric',month:'2-digit',day:'2-digit'});
  const stamp=new Intl.DateTimeFormat('en-GB',{...zone,day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -33,7 +32,7 @@
    if(!post.publishedAt)return post.date+' · '+label;
    return Date.parse(post.updatedAt)>Date.parse(time)?label+' · Updated '+formatted(post.updatedAt):label;
  };
- links.publicFeed=posts=>posts.filter(p=>!retired.has(p.slug)).sort((a,b)=>
+ links.publicFeed=posts=>posts.slice().sort((a,b)=>
    (Date.parse(b.date)||0)-(Date.parse(a.date)||0)||
    (Date.parse(b.publishedAt)||0)-(Date.parse(a.publishedAt)||0));
  if(typeof module!=='undefined'&&module.exports)module.exports=links;
