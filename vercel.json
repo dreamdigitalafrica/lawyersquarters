@@ -34,6 +34,121 @@
       "permanent": false
     },
     {
+      "source": "/admin/",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/dashboard/",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/admin/login",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/admin/login/",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/admin/dashboard",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/admin/dashboard/",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/admin-dashboard",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/admin-dashboard/",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/admin-dashboard.html",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/admin-dashboard.html/",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/dashboard.html",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/dashboard.html/",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/Admin",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/Admin/",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/Admin.html",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/Admin.html/",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/ADMIN",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/ADMIN/",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/login",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/login/",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/login.html",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
+      "source": "/login.html/",
+      "destination": "/admin.html",
+      "permanent": false
+    },
+    {
       "source": "/post.html",
       "has": [
         {

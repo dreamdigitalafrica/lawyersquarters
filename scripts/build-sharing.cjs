@@ -14,7 +14,7 @@ vm.runInContext(source, context);
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const template = fs.readFileSync(path.join(root,'post.html'),'utf8');
 fs.mkdirSync(path.join(root,'stories'),{recursive:true});
-const redirects=[{source:'/admin',destination:'/admin.html',permanent:false}];
+const redirects=["/admin","/admin/","/dashboard","/dashboard/","/admin/login","/admin/login/","/admin/dashboard","/admin/dashboard/","/admin-dashboard","/admin-dashboard/","/admin-dashboard.html","/admin-dashboard.html/","/dashboard.html","/dashboard.html/","/Admin","/Admin/","/Admin.html","/Admin.html/","/ADMIN","/ADMIN/","/login","/login/","/login.html","/login.html/"].map(source=>({source,destination:'/admin.html',permanent:false}));
 for(const post of context.window.sharingPosts){
  const url = 'https://lawyersquarters.com'+links.path(post);
  const image = new URL(post.image,'https://lawyersquarters.com/').href;
