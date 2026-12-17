@@ -13,9 +13,27 @@
       button{cursor:pointer;border:0;background:transparent;padding:0}
       :focus-visible{outline:3px solid #da9227;outline-offset:2px}
       #launch,header,form{display:flex;align-items:center;gap:10px}
-      #launch{background:var(--wine);color:white;padding:4px 17px 4px 4px;border:2px solid white;border-radius:40px;font-weight:650;box-shadow:0 4px 18px #30101d38}
-      #launch:hover,form button:hover{background:#551329}
-      svg{width:46px;height:46px;flex:none}
+      #launch{flex-direction:column;gap:0;width:94px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline-offset:5px;border-radius:24px}
+      #launch:active{cursor:grabbing}
+      #launch>*{pointer-events:none}
+      #launch span{position:relative;margin-top:-6px;padding:5px 14px;background:var(--wine);color:white;border:2px solid white;border-radius:40px;font:650 14px/1.2 system-ui;box-shadow:0 4px 14px #30101d38}
+      #launch:hover span,form button:hover{background:#551329}
+      .henry{display:block;position:relative;width:100%;aspect-ratio:1;filter:drop-shadow(0 3px 3px #23131a44);transform-origin:50% 94%}
+      .henry::before,.henry::after{content:"";position:absolute;inset:0;background:url("images/lawyers-quarters/henry.png") center/contain no-repeat}
+      /* Split the original transparent artwork at the grip. */
+      .henry::before{clip-path:polygon(0 0,80% 0,80% 38%,75.6% 40.6%,74.5% 44.5%,73% 55%,82% 60%,85% 58%,91% 56%,100% 56%,100% 100%,0 100%)}
+      .henry::after{clip-path:polygon(80% 34%,100% 34%,100% 56.3%,91% 56.3%,85% 58.4%,82% 60.4%,73% 55.4%,74.5% 44.5%,75.6% 40.6%,80% 38%);transform-origin:87% 59%}
+      header .henry{width:48px;flex:none}
+      @media(prefers-reduced-motion:no-preference){
+        #launch .henry{animation:bob 4.8s ease-in-out infinite;rotate:var(--lean,0deg);transition:rotate .25s ease-out}
+        #launch .henry::after{animation:tap 9s ease-in-out infinite}
+        #launch:is(:hover,:focus-visible) .henry::after,header .henry::after{animation:gavel .72s ease-out}
+        #chat{animation:appear .2s ease-out}
+        @keyframes bob{50%{transform:translateY(-4px) rotate(-1.5deg) scaleY(1.015)}}
+        @keyframes tap{0%,80%,91%,100%{transform:rotate(0)}84%{transform:rotate(-8deg)}87%{transform:rotate(23deg)}89%{transform:rotate(9deg)}}
+        @keyframes gavel{0%,100%{transform:rotate(0)}32%{transform:rotate(-9deg)}58%{transform:rotate(29deg)}77%{transform:rotate(6deg)}}
+        @keyframes appear{from{opacity:0;transform:translateY(8px)}}
+      }
       section{background:white;width:min(370px,calc(100vw - 32px));height:min(540px,calc(100vh - 40px));height:min(540px,calc(100dvh - 40px - env(safe-area-inset-bottom)));border-radius:20px;box-shadow:0 10px 48px #10233236;display:flex;flex-direction:column;overflow:hidden;border:1px solid #e0d8dc}
       header{background:var(--wine);color:white;padding:12px 14px}
       strong{display:block;font-size:18px}
@@ -32,38 +50,83 @@
       form{padding:12px;border-top:1px solid #e9dde0}
       input{min-width:0;flex:1;border:1px solid #b6b3b5;border-radius:24px;padding:10px 14px;font-size:16px;background:white}
       form button{background:var(--wine);color:white;border-radius:50%;width:44px;height:44px;font-size:23px}
-      @media(max-width:540px){#launch{padding:3px 11px 3px 3px;font-size:13px;gap:5px}#launch svg{width:38px;height:38px}}
+      @media(max-width:540px){#launch{width:73px}#launch span{font-size:12px;padding:4px 10px}}
       @media print{:host{display:none}}
     </style>
-    <button id="launch" aria-label="Open AskHerny chat" aria-expanded="false" aria-controls="chat"><span>AskHerny</span></button>
-    <section id="chat" role="dialog" aria-label="AskHerny chat" hidden>
-      <header><div><strong>AskHerny</strong><small>Lawyers Quarters · Automated help</small></div><button aria-label="Close chat">×</button></header>
+    <button id="launch" aria-label="Open Henry chat" aria-expanded="false" aria-controls="chat"><span>Henry</span></button>
+    <section id="chat" role="dialog" aria-label="Henry chat" hidden>
+      <header><div><strong>Henry</strong><small>Lawyers Quarters · Automated help</small></div><button aria-label="Close chat">×</button></header>
       <div id="history"><div role="log" aria-label="Messages" aria-live="polite"></div><div id="topics"></div></div>
       <form><input aria-label="Ask a question" placeholder="Type a question…" maxlength="500" autocomplete="off" required><button aria-label="Send question">↑</button></form>
     </section>`;
   const find = selector => root.querySelector(selector);
   const launch = find('#launch'), panel = find('section'), input = find('input');
-  const avatar = `<svg aria-hidden="true" viewBox="0 0 64 64">
-    <circle cx="32" cy="32" r="32" fill="#f7daa3"/>
-    <path fill="#122431" d="M9 54Q11 42 32 42T55 54Q32 74 9 54"/>
-    <path fill="white" d="M22 44H42L35 50 38 61H26L29 50Z"/>
-    <rect x="13" y="10" width="38" height="37" rx="16" fill="#894a30"/>
-    <path fill="#fffafa" stroke="#e4d4c5" stroke-width="1.5" d="M13 33Q4 31 10 24Q5 19 13 15Q11 7 22 8Q26 2 32 6Q41 2 44 9Q54 9 52 17Q60 21 54 26Q58 33 50 35L46 21Q33 22 32 15Q29 22 18 21Z"/>
-    <path stroke="#f4b56c" stroke-width="2" d="M17 27H47"/>
-    <g fill="#fff" stroke="#172431" stroke-width="2"><circle cx="24" cy="28" r="7"/><circle cx="40" cy="28" r="7"/></g>
-    <circle cx="25" cy="28" r="3"/><circle cx="39" cy="28" r="3"/>
-    <path stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" d="M27 38Q32 43 37 38"/>
-  </svg>`;
+  const avatar = '<i class="henry" aria-hidden="true"></i>';
   for (const el of [launch,find('header')]) el.insertAdjacentHTML('afterbegin',avatar);
   document.body.append(host);
+  host.style.transition = 'none';
+
+  let position, drag, moved = false, settle, lastY = window.scrollY;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  window.addEventListener('scroll', () => {
+    const delta = window.scrollY - lastY;
+    lastY = window.scrollY;
+    if (reduced.matches || launch.hidden || drag) return;
+    launch.style.setProperty('--lean', Math.sign(delta)*5+'deg');
+    clearTimeout(settle);
+    settle = setTimeout(() => launch.style.removeProperty('--lean'), 180);
+  }, {passive:true});
+
+  function place() {
+    if (!position || launch.hidden) {
+      host.style.removeProperty('transform');
+      return;
+    }
+    const rect = launch.getBoundingClientRect();
+    const style = getComputedStyle(host);
+    const x = Math.max(8,Math.min(position.x,innerWidth-rect.width-8));
+    const y = Math.max(8,Math.min(position.y,innerHeight-rect.height-8));
+    host.style.transform = 'translate('+(x+rect.width+parseFloat(style.right)-innerWidth)+'px,'+
+      (y+rect.height+parseFloat(style.bottom)-innerHeight)+'px)';
+  }
+  launch.onpointerdown = e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    e.preventDefault();
+    launch.setPointerCapture(e.pointerId);
+    const rect = launch.getBoundingClientRect();
+    drag = {id:e.pointerId,x:e.clientX,y:e.clientY,left:rect.left,top:rect.top};
+    moved = false;
+    window.addEventListener('pointermove',move);
+    window.addEventListener('pointerup',endDrag);
+    window.addEventListener('pointercancel',endDrag);
+    window.addEventListener('blur',endDrag);
+  };
+  function move(e) {
+    if (drag?.id !== e.pointerId) return;
+    const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
+    if (!moved && Math.hypot(dx,dy)<6) return;
+    moved = true;
+    position = {x:drag.left+dx,y:drag.top+dy};
+    place();
+  }
+  function endDrag(e) {
+    if (e.type !== 'blur' && e.pointerId !== drag?.id) return;
+    drag = null;
+    window.removeEventListener('pointermove',move);
+    window.removeEventListener('pointerup',endDrag);
+    window.removeEventListener('pointercancel',endDrag);
+    window.removeEventListener('blur',endDrag);
+  }
+  window.addEventListener('resize',place);
 
   function toggle(open) {
     panel.hidden = !open;
     launch.hidden = open;
+    place();
     launch.setAttribute('aria-expanded',String(open));
     (open ? input : launch).focus({preventScroll:true});
   }
-  launch.onclick = () => toggle(true);
+  launch.onclick = e => { if (!moved || e.detail===0) toggle(true); };
   find('header button').onclick = () => toggle(false);
   root.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
 
@@ -164,7 +227,7 @@
     const history = find('#history');
     history.scrollTop += bubble.getBoundingClientRect().top-history.getBoundingClientRect().top-12;
   }
-  message('Hi, I’m AskHerny. Ask me about Nigerian law or Lawyers Quarters. I provide general information, not personal legal advice. Please leave out private details.');
+  message('Hi, I’m Henry. Ask me about Nigerian law or Lawyers Quarters. I provide general information, not personal legal advice. Please leave out private details.');
   for (const label of topics) {
     const button = document.createElement('button');
     button.textContent = label;
