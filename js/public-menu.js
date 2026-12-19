@@ -9,6 +9,22 @@
     choices.replaceChildren(...[...sections,'Magazine'].map(label=>new Option(label,label)));
     return;
   }
+  const banner = document.querySelector('.advert-placement');
+  const footer = document.querySelector('footer.press-foot');
+  if (banner && footer) {
+    const toggle = banner.querySelector('button');
+    toggle.hidden = false;
+    toggle.onclick = () => {
+      const paused = banner.classList.toggle('paused');
+      toggle.textContent = paused ? '▶' : 'Ⅱ';
+      toggle.setAttribute('aria-label', paused ? 'Resume banner' : 'Pause banner');
+    };
+    new ResizeObserver(() => {
+      const {width, height} = footer.getBoundingClientRect();
+      banner.style.width = width + 'px';
+      banner.style.height = height * .75 + 'px';
+    }).observe(footer);
+  }
   const menu = document.querySelector('.press-head nav .press-wrap');
   const latest = menu.firstElementChild;
   const magazine = menu.querySelector('a[href="magazine.html"]');

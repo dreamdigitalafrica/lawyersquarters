@@ -9,7 +9,7 @@ const extract = (html, pattern) => {
   if (!match) throw new Error('Missing public layout section: ' + pattern);
   return match[0];
 };
-const footer = extract(home, /<footer class="press-foot">[\s\S]*?<\/footer>/);
+const footer = extract(home, /<aside class="advert-placement"[\s\S]*?<\/footer>/);
 const header = extract(home, /<header class="press-head">[\s\S]*?<\/header>/)
   .replace('href="#latest" aria-current="page"', 'href="index.html#latest"');
 const assets = extract(home, /<link rel="shortcut icon"[\s\S]*?<\/head>/);
@@ -17,7 +17,7 @@ for (const page of ['posts','post','magazine','gallery','about','editor','resour
   const source = read(page);
   const active = ({post:'posts',editor:'about'})[page] || page;
   const menu = header.replace('href="'+active+'.html"', 'href="'+active+'.html" aria-current="page"');
-  const content = source.split('</header>').pop().split('<footer')[0].trim()
+  const content = source.split('</header>').pop().split(/<aside class="advert-placement"|<footer/)[0].trim()
     .replace(/^<div class="page-panel">\s*|\s*<\/div>$/g,'')
     .replace('<a href="index.html">← Lawyers’ Quarters</a>', '');
   const tail = source.slice(source.lastIndexOf('</footer>')+9)
