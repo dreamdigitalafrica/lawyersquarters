@@ -16,8 +16,7 @@
     toggle.hidden = false;
     toggle.onclick = () => {
       const paused = banner.classList.toggle('paused');
-      toggle.textContent = paused ? '▶' : 'Ⅱ';
-      toggle.setAttribute('aria-label', paused ? 'Resume banner' : 'Pause banner');
+      toggle.textContent = paused ? 'Resume banner' : 'Pause banner';
     };
     new ResizeObserver(() => {
       const {width, height} = footer.getBoundingClientRect();

@@ -4,6 +4,25 @@
   const host = document.createElement('div');
   host.id = 'askherny';
   const root = host.attachShadow({mode:'open'});
+  const icons = {
+    home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',
+    news:'M4 4h14v15a2 2 0 0 0 4 0V8h-4M4 4v15a2 2 0 0 0 2 2h14M8 9h6M8 13h6M8 17h3',
+    book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+    grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    menu:'M4 8h16M4 15h10',
+    close:'M6 6l12 12M6 18 18 6',
+    plus:'M4 12h16M12 4v16',
+    arrow:'M12 20V4m-7 7 7-7 7 7',
+    search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5',
+    gallery:'M3 4h18v16H3ZM3 16l5-5 5 5 3-3 5 5M15 8h1v1h-1z',
+    law:'M12 3v17M7 21h10M3 6h18M6 6l-4 9q4 4 8 0L6 6Zm12 0-4 9q4 4 8 0l-4-9Z',
+    user:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 7 0 0 1 16 0',
+    mail:'M2 5h20v14H2ZM2 6l10 8 10-8',
+    shield:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8 12l3 3 5-6',
+    link:'M10 14l4-4M9 8l2-2a5 5 0 1 1 7 7l-2 2M15 16l-2 2a5 5 0 1 1-7-7l2-2',
+    info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v6M12 7v.5'
+  };
+  const icon = name => `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[name]}"/></svg>`;
   root.innerHTML = `
     <style>
       :host{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));right:max(16px,env(safe-area-inset-right));z-index:1040;font:15px/1.5 system-ui,sans-serif;color:#122431;--wine:#781c38}
@@ -27,31 +46,130 @@
         @keyframes bob{50%{transform:translateY(-4px) rotate(-1.5deg)}}
         @keyframes appear{from{opacity:0;transform:translateY(8px)}}
       }
-      section{background:white;width:min(370px,calc(100vw - 32px));height:min(540px,calc(100vh - 40px));height:min(540px,calc(100dvh - 40px - env(safe-area-inset-bottom)));border-radius:20px;box-shadow:0 10px 48px #10233236;display:flex;flex-direction:column;overflow:hidden;border:1px solid #e0d8dc}
-      header{background:var(--wine);color:white;padding:12px 14px}
-      strong{display:block;font-size:18px}
-      small{font-size:12px;display:block}
-      header button{margin-left:auto;font-size:26px;width:40px;height:40px;border-radius:50%}
+      section{background:white;width:min(396px,calc(100vw - 32px));height:min(558px,calc(100dvh - 40px - env(safe-area-inset-bottom)));border-radius:15px;box-shadow:0 14px 55px #10233238,0 0 0 1px #14253015;display:flex;flex-direction:column;overflow:hidden}
+      header{background:linear-gradient(115deg,#541329,#801e3b);color:white;padding:16px 20px;gap:12px}
+      header .henry{background-color:#f6eee8;background-size:116%;background-position:center top;border-radius:50%;filter:none;width:44px}
+      strong{display:block;font-size:17px;letter-spacing:-.3px}
+      small{font-size:12px;display:block;font-weight:400}
+      header small{color:#f2dae1}
+      header button{margin-left:auto;width:36px;height:36px;border-radius:8px;display:grid;place-items:center}
       header button:hover{background:#ffffff25}
-      #history{flex:1;overflow:auto;overscroll-behavior:contain;padding:16px;background:#faf7f8}
-      p{margin:0 0 12px;padding:12px 14px;border-radius:16px 16px 16px 3px;background:white;box-shadow:0 1px 4px #10233211;max-width:94%;overflow-wrap:anywhere}
-      .mine{color:white;background:#192e3d;margin-left:auto;width:fit-content;border-radius:16px 16px 3px}
-      a{display:block;color:var(--wine);font-weight:600;margin-top:8px;text-underline-offset:3px}
+      #history{flex:1;overflow:auto;overscroll-behavior:contain;padding:20px;scrollbar-width:thin}
+      h2{font:normal 27px/1.2 Georgia,serif;letter-spacing:-.6px;margin:0 0 7px}
+      #intro{font-size:14px;color:#52616c;padding-bottom:18px;border-bottom:1px solid #e6e7e9}
+      p{margin:0 0 14px;padding:12px 14px;border-radius:4px 12px 12px;background:#f4f5f6;max-width:96%;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
+      .mine{color:white;background:#642039;margin-left:auto;width:fit-content;border-radius:12px 4px 12px 12px}
+      a{display:block;color:var(--wine);font-weight:600;margin-top:10px;text-underline-offset:3px}
+      a small{color:#53616b;overflow-wrap:anywhere}
+      summary{cursor:pointer;font:650 12px/1.5 system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--wine);list-style:none;display:flex;justify-content:space-between;align-items:center;padding:12px 2px}
+      summary::-webkit-details-marker{display:none}
+      summary:after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+      details[open] summary:after{transform:rotate(225deg)}
       #topics{display:flex;flex-wrap:wrap;gap:7px}
-      #topics button{background:white;border:1px solid #cba5b2;color:var(--wine);border-radius:22px;padding:8px 12px;font-size:14px;font-weight:550}
-      #topics button:hover{background:#f5e6eb}
-      form{padding:12px;border-top:1px solid #e9dde0}
-      input{min-width:0;flex:1;border:1px solid #b6b3b5;border-radius:24px;padding:10px 14px;font-size:16px;background:white}
-      form button{background:var(--wine);color:white;border-radius:50%;width:44px;height:44px;font-size:23px}
-      @media(max-width:540px){#launch{width:84px}#launch span{font-size:11px;padding:2px 6px;margin-bottom:7.2px}}
+      #topics button{background:#f0f1f3;color:#293845;border-radius:7px;padding:8px 11px;font:550 13px/1.4 system-ui;min-height:36px}
+      #topics button:is(:hover,:focus-visible){background:#f7e9ee;color:var(--wine)}
+      form{margin:0 16px 10px;border:1px solid #ccd2d7;border-radius:10px;padding:5px;gap:4px}
+      form:focus-within{border-color:var(--wine);box-shadow:0 0 0 2px #781c3812}
+      input{min-width:0;flex:1;border:0;outline:none!important;padding:8px;font-size:16px;background:transparent}
+      form button{display:grid;place-items:center;background:var(--wine);color:white;border-radius:7px;width:40px;height:40px}
+      #note{color:#586570;text-align:center;font-size:11.5px;padding:0 12px 14px}
+      @media(max-height:480px){header{padding:6px 12px}#history{padding:12px}#note{padding-bottom:6px}}
+      nav,.mobile,#topics svg{display:none}
+      dialog{padding:0;border:0;margin:0;max-width:none;max-height:none;width:100%;height:100dvh;color:inherit;background:#fafafa}
+      dialog[open]{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+      dialog::backdrop{background:white}
+      @media(max-width:767px){
+        :host{inset:auto 0 0;z-index:1060}
+        #launch{display:none}
+        nav{display:grid;grid-template-columns:repeat(5,1fr);flex:none;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(22px);box-shadow:0 -1px #10233210,0 -5px 24px #10233208}
+        nav>*{margin:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;color:#53616b;text-decoration:none;font:550 11px/1.2 system-ui;height:56px;border-radius:16px}
+        nav [aria-current],nav>*:active{background:#f8edf1;color:var(--wine)}
+        nav .henry{width:32px;margin:-8px 0 -2px;filter:none}
+        dialog{background:linear-gradient(#f9f3f5,white 230px)}
+        section,#more{width:100%;height:auto;flex:1;min-height:0;background:transparent;border-radius:0;box-shadow:none}
+        section:focus{outline:none}
+        header,#menu-title{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;background:none;color:inherit;padding:12px 16px}
+        header button,.mobile,#menu-title button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:white;box-shadow:0 2px 14px #30101d0d;border:1px solid #30101d0a}
+        header .henry{display:none}
+        #browse{grid-column:1;grid-row:1}
+        header div{grid-column:2;text-align:center}
+        header small{color:#62636b;font-size:11px}
+        #history{padding:10px 18px 20px}
+        #intro{text-align:center;border:none;padding:8px 0 20px;max-width:330px;margin:auto;text-wrap:balance}
+        #intro:before{content:"";display:block;background:url("images/lawyers-quarters/ehi-henry.png") center/contain no-repeat;height:clamp(60px,12dvh,108px);margin-bottom:14px}
+        h2{font:650 26px/1.2 system-ui;letter-spacing:-1px;color:#152532}
+        summary{min-height:46px}
+        #topics,#pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+        #topics button,#pages a{display:flex;align-items:center;gap:9px;padding:12px 10px;margin:0;border:1px solid #e6e6eb;background:white;border-radius:15px;text-decoration:none;color:#1d2c37;font:550 14px/1.25 system-ui;letter-spacing:-.2px;text-align:left;min-height:58px;box-shadow:0 3px 9px #15253205}
+        #topics svg,#pages svg{display:block;color:var(--wine);flex:none;width:20px}
+        #topics button:last-child:nth-child(odd){grid-column:span 2}
+        p,.mine{width:fit-content;max-width:90%;font:400 16px/1.45 system-ui;border-radius:20px;padding:12px 16px}
+        p{background:#f2f3f5;border-bottom-left-radius:6px}
+        .mine{background:var(--wine);border-bottom-right-radius:6px}
+        form,#more label{background:white;border:1px solid #e9e6e7;box-shadow:0 4px 24px #3317220e;border-radius:32px;padding:5px;flex:none}
+        form{margin:0 14px 8px}
+        form button{width:44px;height:44px;border-radius:50%;flex:none}
+        #plus{background:none;color:var(--wine);border:0;box-shadow:none}
+        #plus[aria-expanded=true]{background:#f8edf1}
+        #note{padding-bottom:10px}
+        #more{overflow:auto;overscroll-behavior:contain;padding:0 18px 20px}
+        #menu-title{grid-template-columns:1fr 44px;padding:14px 0}
+        #menu-title h2{margin:0}
+        #more label{display:flex;align-items:center;color:#57626d;padding-inline:16px;margin-bottom:20px}
+        #pages a{align-items:flex-start;flex-direction:column-reverse;justify-content:space-between;padding:16px;min-height:104px;font-size:16px}
+        #pages svg{width:24px;height:24px}
+        #pages a:nth-child(3n+2) svg{color:#176b74}
+        #pages a:nth-child(3n) svg{color:#976126}
+        #sections{margin:18px 0}
+        #sections>*{display:flex;align-items:center;min-height:48px;border-bottom:1px solid #eee;margin:0;font-weight:500;text-decoration:none}
+        #sections a:after{content:"›";margin-left:auto;font-size:21px}
+        #future summary{color:#596471}
+        #future div{display:flex;flex-wrap:wrap;gap:8px}
+        #future span{color:#586570;font-size:13px;padding:6px 10px;background:#f4f5f6;border-radius:10px}
+        @media(max-height:680px){
+          #intro:before{display:none}
+          #intro{padding-block:0 8px}
+          #topics button{min-height:48px;padding:8px;font-size:13px}
+        }
+        dialog.compact nav,dialog.compact #note,dialog.compact header small{display:none}
+        dialog.compact header{padding-block:4px}
+      }
       @media print{:host{display:none}}
     </style>
     <button id="launch" aria-label="Open Ehi-Henry chat" aria-expanded="false" aria-controls="chat"><span>Ehi-Henry</span></button>
-    <section id="chat" role="dialog" aria-label="Ehi-Henry chat" hidden>
-      <header><div><strong>Ehi-Henry</strong><small>Lawyers Quarters · Automated help</small></div><button aria-label="Close chat">×</button></header>
-      <div id="history"><div role="log" aria-label="Messages" aria-live="polite"></div><div id="topics"></div></div>
-      <form><input aria-label="Ask a question" placeholder="Type a question…" maxlength="500" autocomplete="off" required><button aria-label="Send question">↑</button></form>
-    </section>`;
+    <section id="chat" role="dialog" aria-label="Ehi-Henry chat" tabindex="-1" hidden>
+      <header><div><strong>Ehi-Henry</strong><small>Lawyers Quarters · Chatbot</small></div>
+        <button id="close" aria-label="Close chat">${icon('close')}</button>
+        <button class="mobile" id="browse" aria-label="Open menu">${icon('menu')}</button>
+      </header>
+      <div id="history">
+        <div id="intro"><h2>How can I help?</h2>Ask about Nigerian law, find a source or get in touch with the newsroom.</div>
+        <div role="log" aria-label="Messages" aria-live="polite"></div>
+        <details open><summary>Browse topics</summary><div id="topics"></div></details>
+      </div>
+      <form><button class="mobile" id="plus" type="button" aria-label="Toggle topics" aria-controls="topics">${icon('plus')}</button>
+        <input aria-label="Ask a question" placeholder="Ask Ehi-Henry…" enterkeyhint="send" maxlength="500" autocomplete="off" required>
+        <button aria-label="Send question"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 3L3 10l8 3 3 8zM11 13L21 3"/></svg></button>
+      </form>
+      <small id="note">Not legal advice. Please omit private details.</small>
+    </section>
+    <dialog aria-label="Lawyers Quarters">
+      <div id="more" hidden>
+        <div id="menu-title"><h2>Explore</h2><button aria-label="Close menu">${icon('close')}</button></div>
+        <label>${icon('search')}<input type="search" aria-label="Search menu" placeholder="Search menu"></label>
+        <div id="pages"></div>
+        <div id="sections"></div>
+        <details id="future"><summary>Coming soon</summary><div></div></details>
+        <small id="empty" hidden>No matching sections.</small>
+      </div>
+    </dialog>
+    <nav aria-label="Quick navigation">
+      <a href="index.html">${icon('home')}Home</a>
+      <a href="posts.html">${icon('news')}News</a>
+      <button id="assistant"><i class="henry" aria-hidden="true"></i>Ehi-Henry</button>
+      <a href="magazine.html">${icon('book')}Magazine</a>
+      <button id="menu">${icon('grid')}More</button>
+    </nav>`;
   const find = selector => root.querySelector(selector);
   const launch = find('#launch'), panel = find('section'), input = find('input');
   const avatar = '<i class="henry" aria-hidden="true"></i>';
@@ -117,11 +235,121 @@
     launch.hidden = open;
     place();
     launch.setAttribute('aria-expanded',String(open));
-    (open ? input : launch).focus({preventScroll:true});
+    const initialFocus = matchMedia('(pointer:coarse)').matches ? panel : input;
+    (open ? initialFocus : launch).focus({preventScroll:true});
   }
   launch.onclick = e => { if (!moved || e.detail===0) toggle(true); };
-  find('header button').onclick = () => toggle(false);
-  root.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+  find('#close').onclick = () => mobile.matches ? closeMobile() : toggle(false);
+  root.addEventListener('keydown', e => { if (e.key === 'Escape' && !mobile.matches) toggle(false); });
+
+  const mobile = matchMedia('(max-width:767px)');
+  const dialog = find('dialog'), nav = find('nav'), more = find('#more');
+  const menuSearch = find('#more input');
+  const publicMenu = document.querySelector('.press-head nav .press-wrap');
+  const pages = [
+    ['Latest news','posts','news'],['Magazine','magazine','book'],
+    ['Legal resources','resources','law'],['Gallery','gallery','gallery'],
+    ['Meet the editor','editor','user'],['Enquiries','enquiries','mail'],
+    ['About us','about','info'],['Policies','policies','shield']
+  ];
+  function filterMenu() {
+    const query = menuSearch.value.trim().toLowerCase();
+    let count = 0;
+    for (const item of root.querySelectorAll('#pages a,#sections a,#future span')) {
+      item.hidden = !item.textContent.toLowerCase().includes(query);
+      if (!item.hidden) count++;
+    }
+    find('#future').hidden = !find('#future span:not([hidden])');
+    find('#future').open = Boolean(query);
+    find('#empty').hidden = count !== 0;
+  }
+  function buildMenu() {
+    find('#pages').innerHTML = pages.filter(([,page]) => page !== 'gallery' ||
+      publicMenu?.querySelector('a[href="gallery.html"]:not([hidden])'))
+      .map(([label,page,symbol]) => `<a href="${page}.html">${label}${icon(symbol)}</a>`).join('');
+    for (const [target,selector] of [['#sections','[data-topic]'],['#future div','.empty-topic']]) {
+      const items = publicMenu?.querySelectorAll(selector) || [];
+      find(target).replaceChildren(...Array.from(items, el => el.cloneNode(true)));
+    }
+    filterMenu();
+  }
+  menuSearch.oninput = filterMenu;
+  if (publicMenu) new MutationObserver(buildMenu).observe(publicMenu,{childList:true});
+  function highlight(tab) {
+    for (const item of nav.children) item.removeAttribute('aria-current');
+    tab.setAttribute('aria-current','page');
+  }
+  const current = document.querySelector('#feed-grid') ? nav.firstElementChild :
+    document.querySelector('#lq-single-post,#lq-post-search') ? nav.children[1] :
+    location.pathname.includes('magazine') ? nav.children[3] : find('#menu');
+  highlight(current);
+  function fitScreen() {
+    if (!dialog.open) return;
+    const viewport = window.visualViewport;
+    dialog.style.height = (viewport?.height || innerHeight)+'px';
+    dialog.style.top = (viewport?.offsetTop || 0)+'px';
+    dialog.classList.toggle('compact',innerHeight-dialog.offsetHeight>120 || dialog.offsetHeight<460);
+  }
+  window.visualViewport?.addEventListener('resize',fitScreen);
+  window.visualViewport?.addEventListener('scroll',fitScreen);
+  function showMobile(chat) {
+    if (!dialog.open) {
+      dialog.prepend(panel);
+      dialog.append(nav);
+    }
+    panel.hidden = !chat;
+    more.hidden = chat;
+    if (!chat) {
+      menuSearch.value = '';
+      buildMenu();
+      more.scrollTop = 0;
+    }
+    dialog.setAttribute('aria-label',chat ? 'Ehi-Henry chat' : 'Explore Lawyers Quarters');
+    highlight(find(chat ? '#assistant' : '#menu'));
+    if (!dialog.open) dialog.showModal();
+    host.setAttribute('data-overlay','');
+    fitScreen();
+    (chat ? panel : find('#menu-title button')).focus({preventScroll:true});
+  }
+  function closeMobile() {
+    if (!dialog.open) return;
+    dialog.close();
+    host.removeAttribute('data-overlay');
+    panel.hidden = true;
+    root.append(panel,nav);
+    highlight(current);
+  }
+  dialog.oncancel = e => { e.preventDefault(); closeMobile(); };
+  find('#assistant').onclick = () => showMobile(true);
+  find('#menu').onclick = find('#browse').onclick = () => showMobile(false);
+  find('#menu-title button').onclick = closeMobile;
+  const masthead = document.querySelector('.press-head > .press-wrap');
+  if (masthead) {
+    const advert = masthead.querySelector('.advert-link');
+    if (advert) {
+      const label = advert.textContent;
+      const setLabel = () => { advert.textContent = mobile.matches ? 'Advertise ↗' : label; };
+      setLabel();
+      mobile.addEventListener('change',setLabel);
+    }
+    const openMenu = document.createElement('button');
+    openMenu.type = 'button';
+    openMenu.className = 'lq-mobile-menu';
+    openMenu.setAttribute('aria-label','Explore Lawyers Quarters');
+    openMenu.setAttribute('aria-haspopup','dialog');
+    openMenu.innerHTML = icon('menu');
+    openMenu.onclick = () => showMobile(false);
+    masthead.append(openMenu);
+  }
+  mobile.onchange = () => {
+    closeMobile();
+    if (!panel.hidden) toggle(false);
+    place();
+  };
+  window.addEventListener('pagehide',closeMobile);
+  const details = find('#chat details');
+  find('#plus').onclick = () => { details.open = !details.open; };
+  find('#plus').setAttribute('aria-expanded','true');
 
   const contact = ['WhatsApp the newsroom','https://wa.me/2349125357390'];
   const resources = ['Legal resources','resources.html'];
@@ -214,6 +442,8 @@
   }
   function ask(text) {
     if (!text.trim()) return;
+    find('#intro').hidden = true;
+    details.open = false;
     message(text.trim(),[],true);
     const [reply,...links] = answer(text);
     previousSources = links.filter(([,url])=>url.startsWith('https:') && url!==contact[1]);
@@ -222,10 +452,16 @@
     const history = find('#history');
     history.scrollTop += bubble.getBoundingClientRect().top-history.getBoundingClientRect().top-12;
   }
-  message('Hi, I’m Ehi-Henry. Ask me about Nigerian law or Lawyers Quarters. I provide general information, not personal legal advice. Please leave out private details.');
-  for (const label of topics) {
+  details.ontoggle = e => {
+    find('#plus').setAttribute('aria-expanded',String(e.target.open));
+    if (e.target.open && log.children.length) find('#history').scrollTop = find('#history').scrollHeight;
+  };
+  const symbols = ['link','shield','law','mail','book','news','book','grid','user'];
+  if (topics[0] === 'Article source') symbols.unshift('link');
+  for (const [index,label] of topics.entries()) {
     const button = document.createElement('button');
     button.textContent = label;
+    button.insertAdjacentHTML('afterbegin',icon(symbols[index]));
     button.onclick = () => ask(label);
     find('#topics').append(button);
   }
