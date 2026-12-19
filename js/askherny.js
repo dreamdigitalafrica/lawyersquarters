@@ -16,22 +16,15 @@
       #launch{flex-direction:column;gap:0;width:94px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline-offset:5px;border-radius:24px}
       #launch:active{cursor:grabbing}
       #launch>*{pointer-events:none}
-      #launch span{position:relative;margin-top:-6px;padding:5px 14px;background:var(--wine);color:white;border:2px solid white;border-radius:40px;font:650 14px/1.2 system-ui;box-shadow:0 4px 14px #30101d38}
+      #launch span{position:relative;white-space:nowrap;margin-top:-6px;padding:3px 7px;margin-bottom:8.4px;background:var(--wine);color:white;border:1px solid white;border-radius:40px;font:650 12px/1.2 system-ui;box-shadow:0 2px 8px #30101d38}
       #launch:hover span,form button:hover{background:#551329}
       .henry{display:block;position:relative;width:100%;aspect-ratio:1;filter:drop-shadow(0 3px 3px #23131a44);transform-origin:50% 94%}
-      .henry::before,.henry::after{content:"";position:absolute;inset:0;background:url("images/lawyers-quarters/henry.png") center/contain no-repeat}
-      /* Split the original transparent artwork at the grip. */
-      .henry::before{clip-path:polygon(0 0,80% 0,80% 38%,75.6% 40.6%,74.5% 44.5%,73% 55%,82% 60%,85% 58%,91% 56%,100% 56%,100% 100%,0 100%)}
-      .henry::after{clip-path:polygon(80% 34%,100% 34%,100% 56.3%,91% 56.3%,85% 58.4%,82% 60.4%,73% 55.4%,74.5% 44.5%,75.6% 40.6%,80% 38%);transform-origin:87% 59%}
+      .henry{background:url("images/lawyers-quarters/ehi-henry.png") center/contain no-repeat}
       header .henry{width:48px;flex:none}
       @media(prefers-reduced-motion:no-preference){
         #launch .henry{animation:bob 4.8s ease-in-out infinite;rotate:var(--lean,0deg);transition:rotate .25s ease-out}
-        #launch .henry::after{animation:tap 9s ease-in-out infinite}
-        #launch:is(:hover,:focus-visible) .henry::after,header .henry::after{animation:gavel .72s ease-out}
         #chat{animation:appear .2s ease-out}
-        @keyframes bob{50%{transform:translateY(-4px) rotate(-1.5deg) scaleY(1.015)}}
-        @keyframes tap{0%,80%,91%,100%{transform:rotate(0)}84%{transform:rotate(-8deg)}87%{transform:rotate(23deg)}89%{transform:rotate(9deg)}}
-        @keyframes gavel{0%,100%{transform:rotate(0)}32%{transform:rotate(-9deg)}58%{transform:rotate(29deg)}77%{transform:rotate(6deg)}}
+        @keyframes bob{50%{transform:translateY(-4px) rotate(-1.5deg)}}
         @keyframes appear{from{opacity:0;transform:translateY(8px)}}
       }
       section{background:white;width:min(370px,calc(100vw - 32px));height:min(540px,calc(100vh - 40px));height:min(540px,calc(100dvh - 40px - env(safe-area-inset-bottom)));border-radius:20px;box-shadow:0 10px 48px #10233236;display:flex;flex-direction:column;overflow:hidden;border:1px solid #e0d8dc}
@@ -50,12 +43,12 @@
       form{padding:12px;border-top:1px solid #e9dde0}
       input{min-width:0;flex:1;border:1px solid #b6b3b5;border-radius:24px;padding:10px 14px;font-size:16px;background:white}
       form button{background:var(--wine);color:white;border-radius:50%;width:44px;height:44px;font-size:23px}
-      @media(max-width:540px){#launch{width:73px}#launch span{font-size:12px;padding:4px 10px}}
+      @media(max-width:540px){#launch{width:84px}#launch span{font-size:11px;padding:2px 6px;margin-bottom:7.2px}}
       @media print{:host{display:none}}
     </style>
-    <button id="launch" aria-label="Open Henry chat" aria-expanded="false" aria-controls="chat"><span>Henry</span></button>
-    <section id="chat" role="dialog" aria-label="Henry chat" hidden>
-      <header><div><strong>Henry</strong><small>Lawyers Quarters · Automated help</small></div><button aria-label="Close chat">×</button></header>
+    <button id="launch" aria-label="Open Ehi-Henry chat" aria-expanded="false" aria-controls="chat"><span>Ehi-Henry</span></button>
+    <section id="chat" role="dialog" aria-label="Ehi-Henry chat" hidden>
+      <header><div><strong>Ehi-Henry</strong><small>Lawyers Quarters · Automated help</small></div><button aria-label="Close chat">×</button></header>
       <div id="history"><div role="log" aria-label="Messages" aria-live="polite"></div><div id="topics"></div></div>
       <form><input aria-label="Ask a question" placeholder="Type a question…" maxlength="500" autocomplete="off" required><button aria-label="Send question">↑</button></form>
     </section>`;
@@ -181,6 +174,8 @@
       return ['For placement options and current rates, message the newsroom with your preferred dates and advert format. Review your message in WhatsApp before sending.',help,contact];
     if (/magazine|edition|pdf|download/.test(q))
       return ['Choose an issue on the Magazine page. Read opens the PDF in a new tab, or use Download to save it.',['Browse magazines','magazine.html']];
+    if (/who are you|your name|who is ehi henry|^ehi henry$/.test(q))
+      return ['I’m Ehi-Henry, the automated assistant for Lawyers Quarters. I can help you find news, legal resources and newsroom contacts.',resources,help];
     if (/editor in chief|who is (the )?(editor|henry)|^editor$/.test(q))
       return ['Henry Barnabas Ehi, fsi, MICA, is Editor-in-Chief of Lawyers Quarters.',['Meet the editor','editor.html']];
     if (/contact|whatsapp|email|phone|enquir|inquir|submit|send a story|report an error|correcti|human|support/.test(q))
@@ -227,7 +222,7 @@
     const history = find('#history');
     history.scrollTop += bubble.getBoundingClientRect().top-history.getBoundingClientRect().top-12;
   }
-  message('Hi, I’m Henry. Ask me about Nigerian law or Lawyers Quarters. I provide general information, not personal legal advice. Please leave out private details.');
+  message('Hi, I’m Ehi-Henry. Ask me about Nigerian law or Lawyers Quarters. I provide general information, not personal legal advice. Please leave out private details.');
   for (const label of topics) {
     const button = document.createElement('button');
     button.textContent = label;
